@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="google-site-verification" content="-Kh13P7AzClhTGBiuLRPdaqTyL5LiqwcEghg-qwcsZI" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>رتله | Rattilhu</title>
+<meta name="description" content="رتله | Rattilhu — منصة قرآنية للاستماع إلى التلاوات الخاشعة والإذاعات المباشرة ومواقيت الصلاة وتصفح المصحف الشريف بملء الشاشة.">
+<meta name="keywords" content="رتله, Rattilhu, القرآن الكريم, تلاوات قرآنية, قراء القرآن, المصحف الشريف, مواقيت الصلاة">
+<meta property="og:title" content="رتله | Rattilhu">
+<meta property="og:description" content="استمع إلى التلاوات الخاشعة للقرآن الكريم وتابع مواقيت الصلاة واقرأ المصحف الشريف عبر رتله | Rattilhu.">
+<meta property="og:type" content="website">
+
+<meta name="theme-color" content="#F6F1E7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Tajawal:wght@500;700;800;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --bg-base: #F6F1E7;
+  --bg-surface: #EDE4D3;
+  --bg-card: #FFFDF9;
+  --glass-border: rgba(27, 77, 62, 0.14);
+  --accent: #1B4D3E;
+  --accent-bright: #143D31;
+  --accent-soft: rgba(27, 77, 62, 0.10);
+  --gold: #C59B27;
+  --gold-soft: rgba(197, 155, 39, 0.16);
+  --text-primary: #1A2421;
+  --text-secondary: #53625C;
+  --text-muted: #7C8A84;
+  --shadow-lg: 0 12px 28px -10px rgba(27, 77, 62, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: clip;
+  width: 100%;
+}
+
+.app-splash-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-base);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.app-splash-screen.splash-hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-logo-box {
+  width: 86px;
+  height: 86px;
+  border-radius: 26px;
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(197, 155, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+.splash-brand-title {
+  font-family: 'Amiri Quran', 'Tajawal', serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0 6px;
+  color: var(--accent);
+}
+
+.splash-brand-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.phone-wrapper {
+  width: 100%;
+  max-width: 440px;
+  padding: 20px 16px 225px 16px;
+  position: relative;
+  min-height: 100dvh;
+}
+
+.app-page {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.app-page.active-page {
+  display: flex;
+}
+
+.nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.nav-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-title {
+  font-family: 'Amiri Quran', 'Tajawal', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  padding: 0 4px;
+  color: var(--accent);
+}
+
+.nav-title span {
+  font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+  font-size: 16px;
+  color: var(--accent);
+}
+
+.nav-subtitle {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.btn-circle-back {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(27, 77, 62, 0.06);
+}
+
+.btn-circle-back:active {
+  border-color: var(--gold);
+  background: var(--accent-soft);
+}
+
+.prayer-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prayer-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prayer-location-heading {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.prayer-dates-sub {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.prayer-next-pill {
+  background: var(--accent);
+  color: #FFFDF9;
+  border-radius: 14px;
+  padding: 8px 12px;
+  text-align: center;
+  min-width: 112px;
+}
+
+.prayer-next-label {
+  font-size: 10.5px;
+  opacity: 0.9;
+}
+
+.prayer-next-val {
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 1px;
+  font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+}
+
+.location-cascade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.cascade-select {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 9px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+}
+
+.cascade-select:focus {
+  border-color: var(--accent);
+}
+
+.prayer-times-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.prayer-slot {
+  background: var(--bg-base);
+  border: 1px solid rgba(27, 77, 62, 0.1);
+  border-radius: 12px;
+  padding: 8px 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prayer-slot.next-prayer-slot {
+  background: var(--accent-soft);
+  border-color: var(--gold);
+}
+
+.prayer-slot-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.prayer-slot-time {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+}
+
+.search-block {
+  position: relative;
+  width: 100%;
+}
+
+.search-block > i {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.input-search {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 14px 48px 14px 16px;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  box-shadow: 0 4px 14px rgba(27, 77, 62, 0.05);
+}
+
+.input-search::placeholder {
+  color: var(--text-muted);
+}
+
+.input-search:focus {
+  border-color: var(--accent);
+}
+
+.reciters-layout-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.reciter-item-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  padding: 16px 10px 14px;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(27, 77, 62, 0.06);
+  content-visibility: auto;
+  contain-intrinsic-size: 165px;
+}
+
+.reciter-item-node:active {
+  border-color: var(--gold);
+}
+
+.avatar-mask-frame {
+  width: 68px;
+  height: 68px;
+  margin-bottom: 12px;
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(197, 155, 39, 0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--accent);
+  overflow: hidden;
+}
+
+.avatar-mask-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lbl-reciter-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.lbl-reciter-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.radio-live-box {
+  background: linear-gradient(135deg, rgba(27, 77, 62, 0.12), #FFFDF9);
+  border: 1px solid rgba(27, 77, 62, 0.28);
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: right;
+  padding: 15px 16px;
+  align-items: center;
+}
+
+.radio-live-box .avatar-mask-frame {
+  margin-bottom: 0;
+  width: 48px;
+  height: 48px;
+  font-size: 18px;
+  background: var(--accent);
+  color: #FFFDF9;
+}
+
+.radio-text-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-right: 12px;
+}
+
+.radio-text-group .lbl-reciter-name {
+  color: var(--accent);
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #d93829;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.reciter-showcase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 20px 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-lg);
+}
+
+.reciter-big-photo-box {
+  width: 170px;
+  height: 170px;
+  border-radius: 22px;
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(197, 155, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 54px;
+  color: var(--accent);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.reciter-big-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reciter-showcase-name {
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.reciter-showcase-bio {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 420px;
+  background: var(--bg-base);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  width: 100%;
+}
+
+.surahs-list-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.surah-rows-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row-surah-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  padding: 13px 15px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.row-surah-item:active {
+  background: var(--bg-surface);
+}
+
+.row-surah-item.active-playing {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.surah-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.txt-surah-idx {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-surface);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.row-surah-item.active-playing .txt-surah-idx {
+  background: var(--accent);
+  color: #FFFDF9;
+}
+
+.txt-surah-title-ar {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.txt-surah-title-en {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.eq-animation-container {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+}
+
+.row-surah-item.active-playing .eq-animation-container {
+  display: flex;
+}
+
+.eq-bar {
+  width: 3px;
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 1px;
+  animation: bounceEQ 0.6s ease-in-out infinite alternate;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bounceEQ {
+  0% { transform: scaleY(0.25); }
+  100% { transform: scaleY(1); }
+}
+
+.bottom-dock-container {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg-base);
+  border-top: 1px solid var(--glass-border);
+  z-index: 100;
+  padding: 0 12px calc(10px + env(safe-area-inset-bottom)) 12px;
+  box-shadow: 0 -8px 24px rgba(27, 77, 62, 0.08);
+  border-radius: 22px 22px 0 0;
+}
+
+.floating-deck-player {
+  background: var(--bg-card);
+  border: 1px solid rgba(27, 77, 62, 0.2);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  position: relative;
+  margin-top: -20px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.deck-micro-timeline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(27, 77, 62, 0.12);
+}
+
+.deck-timeline-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+}
+
+.deck-left-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.deck-avatar-replacement {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--accent);
+  overflow: hidden;
+}
+
+.deck-text-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.txt-deck-track-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.txt-deck-artist-name {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-action-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-deck-action {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 15px;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.btn-deck-action.play-btn-style {
+  background: var(--accent);
+  color: #FFFDF9;
+  font-size: 13px;
+}
+
+.btn-deck-action.loop-active {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.app-tabs-navbar {
+  display: flex;
+  justify-content: space-around;
+  padding-top: 4px;
+}
+
+.tab-item-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  padding: 6px 2px;
+  flex: 1;
+}
+
+.tab-item-button i {
+  font-size: 16px;
+}
+
+.tab-item-button.tab-active {
+  color: var(--accent);
+}
+
+.tab-item-button.tab-active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  width: 16px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+/* Fullscreen 604-Page Mushaf Reader */
+.mushaf-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-base);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mushaf-fullscreen-overlay.open {
+  display: flex;
+}
+
+.mushaf-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px 12px;
+  background: rgba(255, 253, 249, 0.96);
+  border-bottom: 1px solid var(--glass-border);
+  z-index: 20;
+}
+
+.mushaf-jump-selectors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.mushaf-select {
+  background: var(--bg-surface);
+  color: var(--accent);
+  border: 1px solid rgba(27, 77, 62, 0.22);
+  border-radius: 11px;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 800;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+}
+
+.mushaf-close-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #FFFDF9;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.mushaf-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  touch-action: pan-y;
+}
+
+.mushaf-page-frame {
+  width: 100%;
+  max-width: 560px;
+  height: 100%;
+  background: var(--bg-card);
+  border: 1.5px solid rgba(197, 155, 39, 0.42);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.mushaf-page-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+.mushaf-text-fallback {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  padding: 20px 18px 26px 18px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: 'Amiri Quran', 'Tajawal', serif;
+  font-size: 22px;
+  line-height: 2.25;
+  text-align: justify;
+  direction: rtl;
+  display: none;
+  z-index: 4;
+}
+
+.mushaf-text-fallback.active {
+  display: block;
+}
+
+.mushaf-ayah-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  margin: 0 4px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
+
+.mushaf-surah-banner {
+  text-align: center;
+  font-family: 'Amiri Quran', 'Tajawal', serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+  background: var(--bg-surface);
+  border: 1px solid rgba(197, 155, 39, 0.45);
+  border-radius: 12px;
+  padding: 6px 12px;
+  margin: 10px 0 12px 0;
+}
+
+.mushaf-page-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  z-index: 5;
+}
+
+.mushaf-page-status.hidden {
+  display: none;
+}
+
+.mushaf-retry-btn {
+  padding: 9px 18px;
+  border-radius: 11px;
+  border: none;
+  background: var(--accent);
+  color: #FFFDF9;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.mushaf-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px calc(12px + env(safe-area-inset-bottom)) 14px;
+  background: rgba(255, 253, 249, 0.96);
+  border-top: 1px solid var(--glass-border);
+  z-index: 20;
+}
+
+.mushaf-step-btn {
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(27, 77, 62, 0.22);
+  background: var(--bg-card);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.mushaf-step-btn:active {
+  background: var(--accent-soft);
+  border-color: var(--gold);
+}
+
+.mushaf-meta-center {
+  text-align: center;
+  line-height: 1.35;
+}
+
+.mushaf-page-counter {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: var(--accent);
+  font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+}
+
+.mushaf-page-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.loading-box {
+  text-align: center;
+  padding: 36px 16px;
+  color: var(--text-secondary);
+}
+
+footer.app-footer {
+  text-align: center;
+  padding: 26px 16px;
+  margin-top: 28px;
+  border-top: 1px solid var(--glass-border);
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border-radius: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="app-splash-screen" id="appSplashScreen">
+  <div class="splash-logo-box"><i class="fa-solid fa-moon"></i></div>
+  <div class="splash-brand-title">رتله | Rattilhu</div>
+  <div class="splash-brand-sub">تلاوات خاشعة • مواقيت الصلاة • المصحف الشريف</div>
+</div>
+
+<div class="phone-wrapper">
+
+  <div id="pageReciters" class="app-page active-page">
+    <div class="nav-header">
+      <div class="nav-title-block">
+        <h1 class="nav-title">رتله <span>| Rattilhu</span></h1>
+        <div class="nav-subtitle" id="mainAppSubtitle">منصة التلاوات الخاشعة ومواقيت الصلاة والمصحف</div>
+      </div>
+    </div>
+
+    <div class="prayer-card" id="prayerTimesCard">
+      <div class="prayer-top-row">
+        <div>
+          <div class="prayer-location-heading" id="prayerLocationLabel">مواقيت الصلاة</div>
+          <div class="prayer-dates-sub" id="prayerDatesLabel">جارٍ تحميل التاريخ...</div>
+        </div>
+        <div class="prayer-next-pill">
+          <div class="prayer-next-label" id="nextPrayerNameLabel">الصلاة القادمة</div>
+          <div class="prayer-next-val" id="nextPrayerCountdown">--:--:--</div>
+        </div>
+      </div>
+
+      <div class="location-cascade-grid">
+        <select id="countrySelect" class="cascade-select" aria-label="الدولة" onchange="handleCountryChange()"></select>
+        <select id="governorateSelect" class="cascade-select" aria-label="المحافظة أو المنطقة" onchange="handleGovernorateChange()"></select>
+        <select id="citySelect" class="cascade-select" aria-label="المدينة" onchange="handleCityChange()"></select>
+      </div>
+
+      <div class="prayer-times-strip" id="prayerTimesStrip"></div>
+    </div>
+
+    <div class="search-block">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" class="input-search" id="searchBarField" placeholder="ابحث عن قارئ أو إذاعة..." oninput="runSearchFilter()">
+    </div>
+
+    <div class="reciters-layout-grid" id="recitersDisplayGrid"></div>
+
+    <footer class="app-footer">
+      <div>
+        <h2 style="font-size: 17px; margin-bottom: 8px; color: var(--accent);">عن منصة رتله | Rattilhu</h2>
+        <p>
+          <strong>رتله</strong> منصة إسلامية مجانية للاستماع إلى
+          <strong>التلاوات الخاشعة</strong> بأصوات نخبة من القراء، ومتابعة <strong>مواقيت الصلاة</strong>، وتصفح
+          <strong>المصحف الشريف</strong> (604 صفحة)، والاستماع إلى البث المباشر لإذاعات القرآن الكريم.
+        </p>
+        <p style="margin-top: 12px; font-size: 12px; opacity: 0.8;">
+          صدقة جارية — نسألكم الدعاء | تطوير Eltantawy
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="pageSurahs" class="app-page">
+    <div class="nav-header">
+      <button class="btn-circle-back" onclick="navigateToPage('pageReciters')" aria-label="رجوع">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+      <div class="nav-title-block" style="text-align:left;align-items:flex-start;width:100%;margin-right:12px;">
+        <h1 class="nav-title" id="surahPageTitle" style="font-size:20px;">قائمة السور</h1>
+        <div class="nav-subtitle">اختر سورة للاستماع</div>
+      </div>
+    </div>
+
+    <div class="reciter-showcase-card" id="reciterShowcaseCard">
+      <div class="reciter-big-photo-box" id="reciterBigPhotoBox"></div>
+      <h2 class="reciter-showcase-name" id="reciterShowcaseName"></h2>
+      <p class="reciter-showcase-bio" id="reciterShowcaseBio"></p>
+    </div>
+
+    <div class="surahs-list-label">قائمة السور</div>
+    <div class="surah-rows-container" id="surahRowsTarget"></div>
+  </div>
+
+</div>
+
+<div class="mushaf-fullscreen-overlay" id="mushafFullscreenOverlay" aria-hidden="true">
+  <div class="mushaf-top-bar">
+    <div class="mushaf-jump-selectors">
+      <select id="mushafSurahSelect" class="mushaf-select" aria-label="اختر السورة" onchange="jumpToMushafSurah(this.value)"></select>
+      <select id="mushafJuzSelect" class="mushaf-select" aria-label="اختر الجزء" onchange="jumpToMushafJuz(this.value)"></select>
+    </div>
+    <button class="mushaf-close-btn" onclick="closeMushafReader()" aria-label="إغلاق المصحف">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="mushaf-stage" id="mushafStage">
+    <div class="mushaf-page-frame" id="mushafPageFrame">
+      <div class="mushaf-page-status" id="mushafPageStatus">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:24px;color:var(--accent);"></i>
+        <div id="mushafStatusText">جارٍ تحميل صفحة المصحف...</div>
+        <button type="button" class="mushaf-retry-btn" id="mushafRetryBtn" style="display:none;" onclick="renderMushafPage(currentMushafPage, true)">إعادة المحاولة</button>
+      </div>
+      <div id="mushafTextFallback" class="mushaf-text-fallback"></div>
+      <img id="mushafPageImg" class="mushaf-page-img" alt="صفحة المصحف الشريف">
+    </div>
+  </div>
+
+  <div class="mushaf-bottom-bar">
+    <button type="button" class="mushaf-step-btn" onclick="stepMushafPage(1)">
+      <span>التالية</span>
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <div class="mushaf-meta-center">
+      <div class="mushaf-page-counter" id="mushafPageCounter">صفحة 1 / 604</div>
+      <div class="mushaf-page-sub" id="mushafPageSub">الجزء 1 • سورة الفاتحة</div>
+    </div>
+    <button type="button" class="mushaf-step-btn" onclick="stepMushafPage(-1)">
+      <i class="fa-solid fa-chevron-right"></i>
+      <span>السابقة</span>
+    </button>
+  </div>
+</div>
+
+<div class="bottom-dock-container">
+  <div class="floating-deck-player" id="globalFloatingDeck">
+    <div class="deck-micro-timeline" id="deckTimelineWrapper">
+      <div class="deck-timeline-fill" id="trackProgressLine"></div>
+    </div>
+    <div class="deck-left-content" onclick="openCurrentReciterSurahs()">
+      <div class="deck-avatar-replacement" id="deckAvatarIcon"><i class="fa-solid fa-radio"></i></div>
+      <div class="deck-text-meta">
+        <div class="txt-deck-track-name" id="deckSurahTitle">إذاعة القرآن الكريم</div>
+        <div class="txt-deck-artist-name" id="deckReciterName">اضغط للتشغيل</div>
+      </div>
+    </div>
+    <div class="deck-action-controls">
+      <button class="btn-deck-action" id="btnTrackLoop" onclick="toggleAudioLoop()" title="تكرار السورة">
+        <i class="fa-solid fa-arrows-rotate"></i>
+      </button>
+      <button class="btn-deck-action play-btn-style" onclick="handlePlayPauseClick()" title="تشغيل / إيقاف">
+        <i class="fa-solid fa-play" id="deckPlayIcon"></i>
+      </button>
+      <button class="btn-deck-action" id="btnNextTrack" onclick="triggerNextTrack()" title="السورة التالية">
+        <i class="fa-solid fa-backward"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="app-tabs-navbar">
+    <button class="tab-item-button tab-active" onclick="filterByCat('all', this)">
+      <i class="fa-solid fa-compass"></i><span>الكل</span>
+    </button>
+    <button class="tab-item-button" onclick="filterByCat('haram', this)">
+      <i class="fa-solid fa-kaaba"></i><span>الحرم</span>
+    </button>
+    <button class="tab-item-button" onclick="filterByCat('famous', this)">
+      <i class="fa-solid fa-star"></i><span>المشاهير</span>
+    </button>
+    <button class="tab-item-button" id="mushafNavBtn" onclick="openMushafReader()">
+      <i class="fa-solid fa-book-quran"></i><span>المصحف</span>
+    </button>
+    <button class="tab-item-button" onclick="filterByCat('translation', this)">
+      <i class="fa-solid fa-language"></i><span>تراجم</span>
+    </button>
+    <button class="tab-item-button" onclick="filterByCat('tafseer', this)">
+      <i class="fa-solid fa-book-open"></i><span>دروس</span>
+    </button>
+  </div>
+</div>
+
+<audio id="audioPlaybackCore" crossorigin="anonymous"></audio>
+
+<script>
+var GITHUB_AVATAR_BASE = "https://raw.githubusercontent.com/Os012810/soukoun-assets/main/avatars/";
+
+var reciterBiosMap = {
+  "مشاري العفاسي": "قارئ ومنشد كويتي، يُعد من أبرز أصوات تلاوة القرآن الكريم في العالم الإسلامي، ويتميّز بأداء عذب وتنويع متقن للمقامات الصوتية.",
+  "عبد الباسط عبد الصمد": "أحد أعلام مدرسة التلاوة المصرية، لُقب بصوت مكة، واشتهر بتلاواته المجودة الخاشعة ونفسه الطويل وأدائه الفريد.",
+  "ماهر المعيقلي": "إمام وخطيب المسجد الحرام بمكة المكرمة، يمتاز بتلاوة هادئة متزنة وواضحة الأحكام تبعث الطمأنينة في النفوس.",
+  "ياسر الدوسري": "قارئ وإمام في المسجد الحرام، يُعرف بنبرته المؤثرة وتلاواته الخاشعة التي تجمع بين الخشوع والوضوح.",
+  "عبد الرحمن السديس": "إمام وخطيب المسجد الحرام، يتميّز بأسلوب تلاوة مميز يجمع بين القوة والخشوع والانفعال الصوتي في مواضع الآيات.",
+  "سعود الشريم": "قارئ سعودي عُرف بإمامته لسنوات طويلة في المسجد الحرام، وتتميّز تلاوته بالرصانة والصفاء والسكينة.",
+  "عبد الله الجهني": "إمام المسجد الحرام، عُرف بتلاواته المتميزة وصوته الجهوري الخاشع خاصة في صلوات الجهر والقيام.",
+  "محمد أيوب": "إمام المسجد النبوي سابقاً رحمه الله، اشتهر بتلاوته المتقنة وصوته الحجازي العذب ونبرته الخاشعة.",
+  "بندر بليلة": "إمام وخطيب المسجد الحرام، يتميّز بتلاوة متقنة وأداء خاشع يجمع بين الهدوء والوضوح.",
+  "صلاح البدير": "إمام وخطيب المسجد النبوي، يُعرف بتلاواته المؤثرة وصوته الخاشع الذي يجمع بين الوقار والسكينة.",
+  "علي الحذيفي": "إمام وخطيب المسجد النبوي سابقاً، عُرف بتلاواته المرتلة الهادئة وأدائه المتقن لأحكام التجويد.",
+  "محمود الحصري": "شيخ عموم المقارئ المصرية سابقاً، يُعد مرجعاً في أحكام التجويد وصحة الأداء والتلاوة التعليمية المتقنة.",
+  "المنشاوي": "أحد أقطاب التلاوة في مصر والعالم الإسلامي، عُرف بصوته الشجي الحزين وأدائه العميق الذي يلامس القلوب.",
+  "أحمد العجمي": "قارئ سعودي اشتهر بتلاواته المرتلة ذات النبرة الخاصة والوضوح التام في نطق الحروف والوقف والابتداء.",
+  "سعد الغامدي": "قارئ وإمام سعودي، يتميز بصوت هادئ ومريح للأذن وتلاوة مرتلة سلسة تحظى بانتشار واسع.",
+  "ناصر القطامي": "قارئ وإمام سعودي، يُعرف بتلاواته الخاشعة وصوته العذب الذي يبرز معاني الآيات بخشوع وهدوء.",
+  "محمد اللحيدان": "قارئ وإمام سعودي، عُرف بتلاواته المؤثرة ونبرته المميزة التي يغلب عليها الخشوع والتدبر.",
+  "خالد الجليل": "قارئ وإمام سعودي، يمتاز بتلاوة مؤثرة وصوت يجمع بين الهدوء والخشوع في ترتيل سور القرآن.",
+  "إدريس أبكر": "قارئ يتميز بصوت شجي هادئ وتلاوات خاشعة تبعث السكينة في النفس.",
+  "فارس عباد": "قارئ يمني اشتهر بصوته الخاشع وتلاواته المؤثرة التي تجمع بين السكينة والخشوع في الأداء.",
+  "محمود البنا": "أحد كبار قراء القرآن في مصر، تميّز بجمال الصوت وسلاسة الانتقال بين المقامات مع التزام دقيق بأحكام التلاوة.",
+  "مصطفى إسماعيل": "من أبرز قراء التلاوة المجودة في تاريخ مصر، اشتهر بقدرته الصوتية العالية وتصوير معاني الآيات بأسلوب بديع.",
+  "عبد الله المطرود": "قارئ سعودي يتميّز بترتيل واضح ومتزن لآيات القرآن الكريم.",
+  "هاني الرفاعي": "قارئ سعودي يتميّز بتلاوة مؤثرة وصوت هادئ يجمع بين السكينة والوضوح.",
+  "أبو بكر الشاطري": "قارئ سعودي معروف بتلاوته المرتلة المتقنة وصوته العذب الواضح.",
+  "وديع اليمني": "قارئ يمني اشتهر بتلاواته الخاشعة وصوته المؤثر في ترتيل القرآن.",
+  "رعد محمد الكردي": "قارئ يتميّز بنبرة صوتية خاصة وتلاوات خاشعة ذات انتشار واسع.",
+  "إسلام صبحي": "قارئ مصري يتميّز بصوت شجي عذب وتلاوات مؤثرة.",
+  "عبد الرحمن العوسي": "قارئ سعودي يتميّز بتلاوة خاشعة وصوت هادئ مريح.",
+  "ماجد الزامل": "قارئ سعودي يُعرف بتلاواته الخاشعة وترتيله المتقن.",
+  "توفيق الصائغ": "قارئ يتميّز بتلاوة مميزة وأداء واضح.",
+  "حاتم فريد الواعر": "قارئ يتميّز بتلاوة خاشعة ونبرة مؤثرة.",
+  "زكي داغستاني": "قارئ يتميّز بتلاوة حجازية هادئة.",
+  "عبد الله بصفر": "قارئ سعودي يتميّز بتلاوة مرتلة متقنة.",
+  "محمد الطبلاوي": "أحد أعلام مدرسة التلاوة المصرية، اشتهر بتلاواته المجودة المميزة.",
+  "بدر التركي": "قارئ وإمام سعودي، يتميّز بتلاوة خاشعة وصوت مؤثر ونبرة هادئة تبعث الطمأنينة في النفوس.",
+  "عبد الباسط (مجود)": "تلاوة مجودة بصوت الشيخ عبد الباسط عبد الصمد تُبرز النفس الطويل والإتقان في الأداء.",
+  "المنشاوي (مجود)": "تلاوة مجودة بصوت الشيخ محمد صديق المنشاوي بطابع خاشع وأصيل.",
+  "الحصري (ورش)": "تلاوة برواية ورش عن نافع بصوت الشيخ محمود خليل الحصري."
+};
+
+function resolveAvatarUrl(img) {
+  if (!img) return "";
+  if (/^https?:\/\//i.test(img)) return img;
+  return GITHUB_AVATAR_BASE + img;
+}
+
+function getReciterBioText(r) {
+  if (!r) return "تلاوة قرآنية خاشعة عبر منصة رتله.";
+  if (r.bio) return r.bio;
+  if (reciterBiosMap[r.name]) return reciterBiosMap[r.name];
+  if (r.isRadio) {
+    return "بث صوتي مباشر ومتواصل عبر منصة رتله للاستماع الهادئ دون إعلانات مزعجة.";
+  }
+  return "تلاوة للقرآن الكريم بصوت القارئ " + r.name + (r.desc ? " (" + r.desc + ")" : "") + " عبر منصة رتله.";
+}
+
+var recitersDataset = [
+  {id:99,name:"إذاعة القرآن الكريم",cat:"famous",desc:"بث مباشر مستمر",img:"radio_quran.jpg",icon:"fa-solid fa-radio",isRadio:true,server:"https://qurango.net/radio/tarateel"},
+  {id:98,name:"إذاعة ماهر المعيقلي",cat:"haram",desc:"بث مباشر",img:"maher.jpg",icon:"fa-solid fa-tower-broadcast",isRadio:true,server:"https://qurango.net/radio/maher"},
+  {id:2,name:"ماهر المعيقلي",cat:"haram",desc:"إمام الحرم المكي",img:"maher.jpg",icon:"fa-solid fa-mosque",server:"https://server12.mp3quran.net/maher/"},
+  {id:3,name:"ياسر الدوسري",cat:"haram",desc:"إمام الحرم المكي",img:"yasser.jpg",icon:"fa-solid fa-gopuram",server:"https://server11.mp3quran.net/yasser/"},
+  {id:4,name:"عبد الرحمن السديس",cat:"haram",desc:"إمام الحرم المكي",img:"sudais.jpg",icon:"fa-solid fa-kaaba",server:"https://server11.mp3quran.net/sds/"},
+  {id:71,name:"بدر التركي",cat:"haram",desc:"تلاوة خاشعة",img:"badr_turki.jpg",icon:"fa-solid fa-microphone-lines",server:"https://server10.mp3quran.net/bader/"},
+  {id:14,name:"سعود الشريم",cat:"haram",desc:"إمام الحرم المكي سابقاً",img:"shuraim.jpg",icon:"fa-solid fa-mosque",server:"https://server7.mp3quran.net/shur/"},
+  {id:15,name:"عبد الله الجهني",cat:"haram",desc:"إمام الحرم المكي",img:"johani.jpg",icon:"fa-solid fa-kaaba",server:"https://server13.mp3quran.net/jhn/"},
+  {id:20,name:"محمد أيوب",cat:"haram",desc:"إمام المسجد النبوي",img:"ayyub.jpg",icon:"fa-solid fa-star",server:"https://server8.mp3quran.net/ayyub/"},
+  {id:16,name:"بندر بليلة",cat:"haram",desc:"إمام الحرم المكي",img:"balilah.jpg",icon:"fa-solid fa-mosque",server:"https://server6.mp3quran.net/balilah/"},
+  {id:17,name:"صلاح البدير",cat:"haram",desc:"إمام المسجد النبوي",img:"budair.jpg",icon:"fa-solid fa-kaaba",server:"https://server6.mp3quran.net/s_bud/"},
+  {id:18,name:"علي الحذيفي",cat:"haram",desc:"إمام المسجد النبوي",img:"hudhaify.jpg",icon:"fa-solid fa-mosque",server:"https://server9.mp3quran.net/hthfi/"},
+  {id:0,name:"مشاري العفاسي",cat:"famous",desc:"عذوبة الصوت",img:"afasi.jpg",icon:"fa-solid fa-circle-nodes",server:"https://server8.mp3quran.net/afs/"},
+  {id:1,name:"ناصر القطامي",cat:"famous",desc:"تلاوات تدبرية",img:"qatami.jpg",icon:"fa-solid fa-heart",server:"https://server6.mp3quran.net/qtm/"},
+  {id:6,name:"محمد اللحيدان",cat:"famous",desc:"صوت باكي",img:"lahdan.jpg",icon:"fa-solid fa-bolt",server:"https://server8.mp3quran.net/lhdan/"},
+  {id:8,name:"عبد الباسط عبد الصمد",cat:"famous",desc:"مدرسة التلاوة",img:"basit.jpg",icon:"fa-solid fa-microphone-lines",server:"https://server7.mp3quran.net/basit/"},
+  {id:9,name:"محمود الحصري",cat:"famous",desc:"شيخ المقارئ",img:"husary.jpg",icon:"fa-solid fa-award",server:"https://server13.mp3quran.net/husr/"},
+  {id:10,name:"خالد الجليل",cat:"famous",desc:"تلاوات مؤثرة",img:"jalil.jpg",icon:"fa-solid fa-shield-halved",server:"https://server10.mp3quran.net/jleel/"},
+  {id:11,name:"إدريس أبكر",cat:"famous",desc:"هدوء وسكينة",img:"abkar.jpg",icon:"fa-solid fa-spa",server:"https://server6.mp3quran.net/abkr/"},
+  {id:12,name:"أحمد العجمي",cat:"famous",desc:"خشوع الأداء",img:"ajmi.jpg",icon:"fa-solid fa-gem",server:"https://server10.mp3quran.net/ajm/"},
+  {id:24,name:"سعد الغامدي",cat:"famous",desc:"صوت عذب",img:"ghamdi.jpg",icon:"fa-solid fa-star",server:"https://server7.mp3quran.net/s_gmd/"},
+  {id:25,name:"فارس عباد",cat:"famous",desc:"أداء قوي",img:"abbad.jpg",icon:"fa-solid fa-bolt",server:"https://server8.mp3quran.net/frs_a/"},
+  {id:27,name:"محمود البنا",cat:"famous",desc:"الجيل الذهبي",img:"banna.jpg",icon:"fa-solid fa-microphone",server:"https://server8.mp3quran.net/bna/"},
+  {id:28,name:"مصطفى إسماعيل",cat:"famous",desc:"قارئ الملوك",img:"mustafa.jpg",icon:"fa-solid fa-crown",server:"https://server8.mp3quran.net/mustafa/"},
+  {id:43,name:"عبد الله المطرود",cat:"famous",desc:"ترتيل واضح",img:"matrood.jpg",icon:"fa-solid fa-lines-leaning",server:"https://server8.mp3quran.net/mtrod/"},
+  {id:48,name:"المنشاوي",cat:"famous",desc:"تلاوة خاشعة",img:"minshawi.jpg",icon:"fa-solid fa-book-open",server:"https://server10.mp3quran.net/minsh/"},
+  {id:49,name:"هاني الرفاعي",cat:"famous",desc:"صوت مؤثر",img:"rifai.jpg",icon:"fa-solid fa-eye-dropper",server:"https://server8.mp3quran.net/hani/"},
+  {id:50,name:"أبو بكر الشاطري",cat:"famous",desc:"تلاوة مرتلة",img:"shatri.jpg",icon:"fa-solid fa-microphone-lines",server:"https://server11.mp3quran.net/shatri/"},
+  {id:51,name:"وديع اليمني",cat:"famous",desc:"تلاوة خاشعة",img:"wdee3.jpg",icon:"fa-solid fa-heart",server:"https://server6.mp3quran.net/wdee3/"},
+  {id:52,name:"رعد محمد الكردي",cat:"famous",desc:"نبرة مميزة",img:"kurdi.jpg",icon:"fa-solid fa-star",server:"https://server6.mp3quran.net/kurdi/"},
+  {id:53,name:"إسلام صبحي",cat:"famous",desc:"تلاوات مؤثرة",img:"islam.jpg",icon:"fa-solid fa-spa",server:"https://server14.mp3quran.net/islam/"},
+  {id:55,name:"عبد الرحمن العوسي",cat:"famous",desc:"تلاوة هادئة",img:"aloosi.jpg",icon:"fa-solid fa-leaf",server:"https://server6.mp3quran.net/aloosi/"},
+  {id:56,name:"ماجد الزامل",cat:"famous",desc:"خشوع وترتيل",img:"zaml.jpg",icon:"fa-solid fa-award",server:"https://server9.mp3quran.net/zaml/"},
+  {id:58,name:"توفيق الصائغ",cat:"famous",desc:"تلاوة مميزة",img:"twfeeq.jpg",icon:"fa-solid fa-gem",server:"https://server6.mp3quran.net/twfeeq/"},
+  {id:60,name:"حاتم فريد الواعر",cat:"famous",desc:"تلاوة خاشعة",img:"hatem.jpg",icon:"fa-solid fa-microphone-lines",server:"https://server11.mp3quran.net/hatem/"},
+  {id:61,name:"زكي داغستاني",cat:"haram",desc:"تلاوة حجازية",img:"zaki.jpg",icon:"fa-solid fa-mosque",server:"https://server9.mp3quran.net/zaki/"},
+  {id:62,name:"عبد الله بصفر",cat:"famous",desc:"تلاوة مرتلة",img:"bsfr.jpg",icon:"fa-solid fa-book-quran",server:"https://server6.mp3quran.net/bsfr/"},
+  {id:63,name:"محمد الطبلاوي",cat:"famous",desc:"مدرسة التلاوة المصرية",img:"tblawi.jpg",icon:"fa-solid fa-crown",server:"https://server12.mp3quran.net/tblawi/"},
+  {id:66,name:"عبد الباسط (مجود)",cat:"famous",desc:"تلاوة مجودة",img:"basit_mjwd.jpg",icon:"fa-solid fa-microphone-lines",server:"https://server7.mp3quran.net/basit_mjwd/"},
+  {id:67,name:"المنشاوي (مجود)",cat:"famous",desc:"تلاوة مجودة",img:"minshawi_mjwd.jpg",icon:"fa-solid fa-book-open",server:"https://server10.mp3quran.net/minsh_mjwd/"},
+  {id:68,name:"الحصري (ورش)",cat:"famous",desc:"رواية ورش عن نافع",img:"husary_warsh.jpg",icon:"fa-solid fa-award",server:"https://server13.mp3quran.net/husr_warsh/"},
+  {id:109046,name:"ترجمة إنجليزية",cat:"translation",desc:"English",flag:"🇬🇧",isRadio:true,server:"https://backup.qurango.net/radio/translation_quran_english_basit"},
+  {id:109055,name:"ترجمة فرنسية",cat:"translation",desc:"Français",flag:"🇫🇷",isRadio:true,server:"https://backup.qurango.net/radio/translation_quran_french"},
+  {id:109039,name:"ترجمة أوردية",cat:"translation",desc:"Urdu",flag:"🇵🇰",isRadio:true,server:"https://backup.qurango.net/radio/translation_quran_urdu_basit"},
+  {id:109073,name:"رياض الصالحين",cat:"tafseer",desc:"قراءة للكتاب",img:"riyad.jpg",icon:"fa-solid fa-leaf",isRadio:true,server:"https://backup.qurango.net/radio/riyad"}
+];
+
+var surahIndexMap = [
+  {"id":"001","en":"Al-Fatihah","ar":"الفاتحة","page":1},{"id":"002","en":"Al-Baqarah","ar":"البقرة","page":2},{"id":"003","en":"Ali 'Imran","ar":"آل عمران","page":50},{"id":"004","en":"An-Nisa'","ar":"النساء","page":77},{"id":"005","en":"Al-Ma'idah","ar":"المائدة","page":106},{"id":"006","en":"Al-An'am","ar":"الأنعام","page":128},{"id":"007","en":"Al-A'raf","ar":"الأعراف","page":151},{"id":"008","en":"Al-Anfal","ar":"الأنفال","page":177},{"id":"009","en":"At-Tawbah","ar":"التوبة","page":187},{"id":"010","en":"Yunus","ar":"يونس","page":208},{"id":"011","en":"Hud","ar":"هود","page":221},{"id":"012","en":"Yusuf","ar":"يوسف","page":235},{"id":"013","en":"Ar-Ra'd","ar":"الرعد","page":249},{"id":"014","en":"Ibrahim","ar":"إبراهيم","page":255},{"id":"015","en":"Al-Hijr","ar":"الحجر","page":262},{"id":"016","en":"An-Nahl","ar":"النحل","page":267},{"id":"017","en":"Al-Isra'","ar":"الإسراء","page":282},{"id":"018","en":"Al-Kahf","ar":"الكهف","page":293},{"id":"019","en":"Maryam","ar":"مريم","page":305},{"id":"020","en":"Taha","ar":"طه","page":312},{"id":"021","en":"Al-Anbiya'","ar":"الأنبياء","page":322},{"id":"022","en":"Al-Hajj","ar":"الحج","page":332},{"id":"023","en":"Al-Mu'minun","ar":"المؤمنون","page":342},{"id":"024","en":"An-Nur","ar":"النور","page":350},{"id":"025","en":"Al-Furqan","ar":"الفرقان","page":359},{"id":"026","en":"Ash-Shu'ara'","ar":"الشعراء","page":367},{"id":"027","en":"An-Naml","ar":"النمل","page":377},{"id":"028","en":"Al-Qasas","ar":"القصص","page":385},{"id":"029","en":"Al-'Ankabut","ar":"العنكبوت","page":396},{"id":"030","en":"Ar-Rum","ar":"الروم","page":404},{"id":"031","en":"Luqman","ar":"لقمان","page":411},{"id":"032","en":"As-Sajdah","ar":"السجدة","page":415},{"id":"033","en":"Al-Ahzab","ar":"الأحزاب","page":418},{"id":"034","en":"Saba'","ar":"سبأ","page":428},{"id":"035","en":"Fatir","ar":"فاطر","page":434},{"id":"036","en":"Yasin","ar":"يس","page":440},{"id":"037","en":"As-Saffat","ar":"الصافات","page":446},{"id":"038","en":"Sad","ar":"ص","page":453},{"id":"039","en":"Az-Zumar","ar":"الزمر","page":458},{"id":"040","en":"Ghafir","ar":"غافر","page":467},{"id":"041","en":"Fussilat","ar":"فصلت","page":477},{"id":"042","en":"Ash-Shura","ar":"الشورى","page":483},{"id":"043","en":"Az-Zukhruf","ar":"الزخرف","page":489},{"id":"044","en":"Ad-Dukhan","ar":"الدخان","page":496},{"id":"045","en":"Al-Jathiyah","ar":"الجاثية","page":499},{"id":"046","en":"Al-Ahqaf","ar":"الأحقاف","page":502},{"id":"047","en":"Muhammad","ar":"محمد","page":507},{"id":"048","en":"Al-Fath","ar":"الفتح","page":511},{"id":"049","en":"Al-Hujurat","ar":"الحجرات","page":515},{"id":"050","en":"Qaf","ar":"ق","page":518},{"id":"051","en":"Adh-Dhariyat","ar":"الذاريات","page":520},{"id":"052","en":"At-Tur","ar":"الطور","page":523},{"id":"053","en":"An-Najm","ar":"النجم","page":526},{"id":"054","en":"Al-Qamar","ar":"القمر","page":528},{"id":"055","en":"Ar-Rahman","ar":"الرحمن","page":531},{"id":"056","en":"Al-Waqi'ah","ar":"الواقعة","page":534},{"id":"057","en":"Al-Hadid","ar":"الحديد","page":537},{"id":"058","en":"Al-Mujadilah","ar":"المجادلة","page":542},{"id":"059","en":"Al-Hashr","ar":"الحشر","page":545},{"id":"060","en":"Al-Mumtahanah","ar":"الممتحنة","page":549},{"id":"061","en":"As-Saff","ar":"الصف","page":551},{"id":"062","en":"Al-Jumu'ah","ar":"الجمعة","page":553},{"id":"063","en":"Al-Munafiqun","ar":"المنافقون","page":554},{"id":"064","en":"At-Taghabun","ar":"التغابن","page":556},{"id":"065","en":"At-Talaq","ar":"الطلاق","page":558},{"id":"066","en":"At-Tahrim","ar":"التحريم","page":560},{"id":"067","en":"Al-Mulk","ar":"الملك","page":562},{"id":"068","en":"Al-Qalam","ar":"القلم","page":564},{"id":"069","en":"Al-Haqqah","ar":"الحاقة","page":566},{"id":"070","en":"Al-Ma'arij","ar":"المعارج","page":568},{"id":"071","en":"Nuh","ar":"نوح","page":570},{"id":"072","en":"Al-Jinn","ar":"الجن","page":572},{"id":"073","en":"Al-Muzzammil","ar":"المزمل","page":574},{"id":"074","en":"Al-Muddaththir","ar":"المدثر","page":575},{"id":"075","en":"Al-Qiyamah","ar":"القيامة","page":577},{"id":"076","en":"Al-Insan","ar":"الإنسان","page":578},{"id":"077","en":"Al-Mursalat","ar":"المرسلات","page":580},{"id":"078","en":"An-Naba'","ar":"النبأ","page":582},{"id":"079","en":"An-Nazi'at","ar":"النازعات","page":583},{"id":"080","en":"'Abasa","ar":"عبس","page":585},{"id":"081","en":"At-Takwir","ar":"التكوير","page":586},{"id":"082","en":"Al-Infitar","ar":"الانفطار","page":587},{"id":"083","en":"Al-Mutaffifin","ar":"المطففين","page":587},{"id":"084","en":"Al-Inshiqaq","ar":"الانشقاق","page":589},{"id":"085","en":"Al-Buruj","ar":"البروج","page":590},{"id":"086","en":"At-Tariq","ar":"الطارق","page":591},{"id":"087","en":"Al-A'la","ar":"الأعلى","page":591},{"id":"088","en":"Al-Ghashiyah","ar":"الغاشية","page":592},{"id":"089","en":"Al-Fajr","ar":"الفجر","page":593},{"id":"090","en":"Al-Balad","ar":"البلد","page":594},{"id":"091","en":"Ash-Shums","ar":"الشمس","page":595},{"id":"092","en":"Al-Layl","ar":"الليل","page":595},{"id":"093","en":"Ad-Duha","ar":"الضحى","page":596},{"id":"094","en":"Ash-Sharh","ar":"الشرح","page":596},{"id":"095","en":"At-Tin","ar":"التين","page":597},{"id":"096","en":"Al-'Alaq","ar":"العلق","page":597},{"id":"097","en":"Al-Qadr","ar":"القدر","page":598},{"id":"098","en":"Al-Bayyinah","ar":"البينة","page":598},{"id":"099","en":"Az-Zalzalah","ar":"الزلزلة","page":599},{"id":"100","en":"Al-'Adiyat","ar":"العاديات","page":599},{"id":"101","en":"Al-Qari'ah","ar":"القارعة","page":600},{"id":"102","en":"At-Takathur","ar":"التكاثر","page":600},{"id":"103","en":"Al-'Asr","ar":"العصر","page":601},{"id":"104","en":"Al-Humazah","ar":"الهمزة","page":601},{"id":"105","en":"Al-Fil","ar":"الفيل","page":601},{"id":"106","en":"Quraysh","ar":"قريش","page":602},{"id":"107","en":"Al-Ma'un","ar":"الماعون","page":602},{"id":"108","en":"Al-Kawthar","ar":"الكوثر","page":602},{"id":"109","en":"Al-Kafirun","ar":"الكافرون","page":603},{"id":"110","en":"An-Nasr","ar":"النصر","page":603},{"id":"111","en":"Al-Masad","ar":"المسد","page":603},{"id":"112","en":"Al-Ikhlas","ar":"الإخلاص","page":604},{"id":"113","en":"Al-Falaq","ar":"الفلق","page":604},{"id":"114","en":"An-Nas","ar":"الناس","page":604}
+];
+
+var juzStartPages = [
+  1, 22, 42, 62, 82, 102, 121, 142, 162, 182,
+  201, 222, 242, 262, 282, 302, 322, 342, 362, 382,
+  402, 422, 442, 462, 482, 502, 522, 542, 562, 582
+];
+
+var locationsCatalog = {
+  "Egypt": {
+    label: "مصر",
+    method: 5,
+    governorates: {
+      "Cairo": { label: "القاهرة", cities: [
+        { name: "Cairo", label: "القاهرة", lat: 30.0444, lon: 31.2357 },
+        { name: "Helwan", label: "حلوان", lat: 29.8419, lon: 31.3342 },
+        { name: "New Cairo", label: "القاهرة الجديدة", lat: 30.0074, lon: 31.4913 }
+      ]},
+      "Giza": { label: "الجيزة", cities: [
+        { name: "Giza", label: "الجيزة", lat: 30.0131, lon: 31.2089 },
+        { name: "6th of October", label: "6 أكتوبر", lat: 29.9611, lon: 30.9296 },
+        { name: "Sheikh Zayed", label: "الشيخ زايد", lat: 30.0430, lon: 30.9852 }
+      ]},
+      "Alexandria": { label: "الإسكندرية", cities: [
+        { name: "Alexandria", label: "الإسكندرية", lat: 31.2001, lon: 29.9187 },
+        { name: "Borg El Arab", label: "برج العرب", lat: 30.8444, lon: 29.5469 }
+      ]},
+      "Menofia": { label: "المنوفية", cities: [
+        { name: "Sadat City", label: "مدينة السادات", lat: 30.3847, lon: 30.5253 },
+        { name: "Shibin El Kom", label: "شبين الكوم", lat: 30.5525, lon: 31.0090 },
+        { name: "Ashmoun", label: "أشمون", lat: 30.2969, lon: 30.9767 },
+        { name: "Menouf", label: "منوف", lat: 30.4659, lon: 30.9319 },
+        { name: "Quesna", label: "قويسنا", lat: 30.5646, lon: 31.1481 }
+      ]},
+      "Qalyubia": { label: "القليوبية", cities: [
+        { name: "Banha", label: "بنها", lat: 30.4660, lon: 31.1856 },
+        { name: "Shubra El Kheima", label: "شبرا الخيمة", lat: 30.1287, lon: 31.2422 },
+        { name: "Qalyub", label: "قليوب", lat: 30.1792, lon: 31.2056 }
+      ]},
+      "Dakahlia": { label: "الدقهلية", cities: [
+        { name: "Mansoura", label: "المنصورة", lat: 31.0409, lon: 31.3785 },
+        { name: "Talkha", label: "طلخا", lat: 31.0536, lon: 31.3779 },
+        { name: "Mit Ghamr", label: "ميت غمر", lat: 30.7161, lon: 31.2586 }
+      ]},
+      "Sharqia": { label: "الشرقية", cities: [
+        { name: "Zagazig", label: "الزقازيق", lat: 30.5765, lon: 31.5041 },
+        { name: "10th of Ramadan", label: "العاشر من رمضان", lat: 30.2950, lon: 31.7418 },
+        { name: "Bilbeis", label: "بلبيس", lat: 30.4204, lon: 31.5622 }
+      ]},
+      "Gharbia": { label: "الغربية", cities: [
+        { name: "Tanta", label: "طنطا", lat: 30.7865, lon: 31.0004 },
+        { name: "El Mahalla El Kubra", label: "المحلة الكبرى", lat: 30.9706, lon: 31.1669 }
+      ]},
+      "Beheira": { label: "البحيرة", cities: [
+        { name: "Damanhour", label: "دمنهور", lat: 31.0341, lon: 30.4682 },
+        { name: "Kafr El Dawwar", label: "كفر الدوار", lat: 31.1338, lon: 30.1297 }
+      ]},
+      "Kafr El Sheikh": { label: "كفر الشيخ", cities: [
+        { name: "Kafr El Sheikh", label: "كفر الشيخ", lat: 31.1107, lon: 30.9388 },
+        { name: "Desouk", label: "دسوق", lat: 31.1326, lon: 30.6479 }
+      ]},
+      "Damietta": { label: "دمياط", cities: [
+        { name: "Damietta", label: "دمياط", lat: 31.4175, lon: 31.8144 },
+        { name: "New Damietta", label: "دمياط الجديدة", lat: 31.4342, lon: 31.6744 }
+      ]},
+      "Port Said": { label: "بورسعيد", cities: [
+        { name: "Port Said", label: "بورسعيد", lat: 31.2653, lon: 32.3019 }
+      ]},
+      "Ismailia": { label: "الإسماعيلية", cities: [
+        { name: "Ismailia", label: "الإسماعيلية", lat: 30.5965, lon: 32.2715 }
+      ]},
+      "Suez": { label: "السويس", cities: [
+        { name: "Suez", label: "السويس", lat: 29.9668, lon: 32.5498 }
+      ]},
+      "Faiyum": { label: "الفيوم", cities: [
+        { name: "Faiyum", label: "الفيوم", lat: 29.3084, lon: 30.8428 }
+      ]},
+      "Beni Suef": { label: "بني سويف", cities: [
+        { name: "Beni Suef", label: "بني سويف", lat: 29.0661, lon: 31.0994 }
+      ]},
+      "Minya": { label: "المنيا", cities: [
+        { name: "Minya", label: "المنيا", lat: 28.0871, lon: 30.7618 },
+        { name: "Mallawi", label: "ملوي", lat: 27.7314, lon: 30.8417 }
+      ]},
+      "Asyut": { label: "أسيوط", cities: [
+        { name: "Asyut", label: "أسيوط", lat: 27.1783, lon: 31.1859 }
+      ]},
+      "Sohag": { label: "سوهاج", cities: [
+        { name: "Sohag", label: "سوهاج", lat: 26.5591, lon: 31.6957 }
+      ]},
+      "Qena": { label: "قنا", cities: [
+        { name: "Qena", label: "قنا", lat: 26.1551, lon: 32.7160 },
+        { name: "Nag Hammadi", label: "نجع حمادي", lat: 26.0493, lon: 32.2414 }
+      ]},
+      "Luxor": { label: "الأقصر", cities: [
+        { name: "Luxor", label: "الأقصر", lat: 25.6872, lon: 32.6396 }
+      ]},
+      "Aswan": { label: "أسوان", cities: [
+        { name: "Aswan", label: "أسوان", lat: 24.0889, lon: 32.8998 },
+        { name: "Kom Ombo", label: "كوم أمبو", lat: 24.4767, lon: 32.9456 }
+      ]},
+      "Red Sea": { label: "البحر الأحمر", cities: [
+        { name: "Hurghada", label: "الغردقة", lat: 27.2579, lon: 33.8116 },
+        { name: "Safaga", label: "سفاجا", lat: 26.7491, lon: 33.9365 }
+      ]},
+      "New Valley": { label: "الوادي الجديد", cities: [
+        { name: "Kharga", label: "الخارجة", lat: 25.4390, lon: 30.5586 },
+        { name: "Dakhla", label: "الداخلة", lat: 25.4950, lon: 28.9790 }
+      ]},
+      "Matrouh": { label: "مطروح", cities: [
+        { name: "Marsa Matruh", label: "مرسى مطروح", lat: 31.3543, lon: 27.2373 },
+        { name: "El Alamein", label: "العلمين", lat: 30.8301, lon: 28.9550 }
+      ]},
+      "North Sinai": { label: "شمال سيناء", cities: [
+        { name: "Arish", label: "العريش", lat: 31.1321, lon: 33.8033 }
+      ]},
+      "South Sinai": { label: "جنوب سيناء", cities: [
+        { name: "Sharm El Sheikh", label: "شرم الشيخ", lat: 27.9158, lon: 34.3300 },
+        { name: "El Tor", label: "الطور", lat: 28.2417, lon: 33.6222 }
+      ]}
+    }
+  },
+  "Saudi Arabia": {
+    label: "السعودية",
+    method: 4,
+    governorates: {
+      "Makkah": { label: "مكة المكرمة", cities: [
+        { name: "Mecca", label: "مكة المكرمة", lat: 21.3891, lon: 39.8579 },
+        { name: "Jeddah", label: "جدة", lat: 21.4858, lon: 39.1925 },
+        { name: "Taif", label: "الطائف", lat: 21.2703, lon: 40.4158 }
+      ]},
+      "Madinah": { label: "المدينة المنورة", cities: [
+        { name: "Medina", label: "المدينة المنورة", lat: 24.5247, lon: 39.5692 },
+        { name: "Yanbu", label: "ينبع", lat: 24.0895, lon: 38.0618 }
+      ]},
+      "Riyadh": { label: "الرياض", cities: [
+        { name: "Riyadh", label: "الرياض", lat: 24.7136, lon: 46.6753 },
+        { name: "Al Kharj", label: "الخرج", lat: 24.1556, lon: 47.3120 }
+      ]},
+      "Eastern Province": { label: "المنطقة الشرقية", cities: [
+        { name: "Dammam", label: "الدمام", lat: 26.4207, lon: 50.0888 },
+        { name: "Al Khobar", label: "الخبر", lat: 26.2172, lon: 50.1971 },
+        { name: "Al Ahsa", label: "الأحساء", lat: 25.3833, lon: 49.5833 },
+        { name: "Jubail", label: "الجبيل", lat: 27.0046, lon: 49.6460 }
+      ]},
+      "Qassim": { label: "القصيم", cities: [
+        { name: "Buraidah", label: "بريدة", lat: 26.3260, lon: 43.9750 },
+        { name: "Unaizah", label: "عنيزة", lat: 26.0840, lon: 43.9935 }
+      ]},
+      "Asir": { label: "عسير", cities: [
+        { name: "Abha", label: "أبها", lat: 18.2164, lon: 42.5053 },
+        { name: "Khamis Mushait", label: "خميس مشيط", lat: 18.3000, lon: 42.7333 }
+      ]},
+      "Tabuk": { label: "تبوك", cities: [
+        { name: "Tabuk", label: "تبوك", lat: 28.3838, lon: 36.5550 }
+      ]},
+      "Hail": { label: "حائل", cities: [
+        { name: "Hail", label: "حائل", lat: 27.5114, lon: 41.7208 }
+      ]},
+      "Northern Borders": { label: "الحدود الشمالية", cities: [
+        { name: "Arar", label: "عرعر", lat: 30.9753, lon: 41.0381 }
+      ]},
+      "Jazan": { label: "جازان", cities: [
+        { name: "Jazan", label: "جازان", lat: 16.8892, lon: 42.5511 }
+      ]},
+      "Najran": { label: "نجران", cities: [
+        { name: "Najran", label: "نجران", lat: 17.4924, lon: 44.1277 }
+      ]},
+      "Al Bahah": { label: "الباحة", cities: [
+        { name: "Al Bahah", label: "الباحة", lat: 20.0129, lon: 41.4677 }
+      ]},
+      "Al Jawf": { label: "الجوف", cities: [
+        { name: "Sakaka", label: "سكاكا", lat: 29.9697, lon: 40.2064 }
+      ]}
+    }
+  },
+  "UAE": {
+    label: "الإمارات",
+    method: 8,
+    governorates: {
+      "Abu Dhabi": { label: "أبوظبي", cities: [
+        { name: "Abu Dhabi", label: "أبوظبي", lat: 24.4539, lon: 54.3773 },
+        { name: "Al Ain", label: "العين", lat: 24.1302, lon: 55.8023 }
+      ]},
+      "Dubai": { label: "دبي", cities: [
+        { name: "Dubai", label: "دبي", lat: 25.2048, lon: 55.2708 }
+      ]},
+      "Sharjah": { label: "الشارقة", cities: [
+        { name: "Sharjah", label: "الشارقة", lat: 25.3463, lon: 55.4209 }
+      ]},
+      "Ajman": { label: "عجمان", cities: [
+        { name: "Ajman", label: "عجمان", lat: 25.4052, lon: 55.5136 }
+      ]},
+      "Umm Al Quwain": { label: "أم القيوين", cities: [
+        { name: "Umm Al Quwain", label: "أم القيوين", lat: 25.5647, lon: 55.5552 }
+      ]},
+      "Ras Al Khaimah": { label: "رأس الخيمة", cities: [
+        { name: "Ras Al Khaimah", label: "رأس الخيمة", lat: 25.7895, lon: 55.9432 }
+      ]},
+      "Fujairah": { label: "الفجيرة", cities: [
+        { name: "Fujairah", label: "الفجيرة", lat: 25.1288, lon: 56.3265 }
+      ]}
+    }
+  },
+  "Kuwait": {
+    label: "الكويت",
+    method: 9,
+    governorates: {
+      "Al Asimah": { label: "العاصمة", cities: [{ name: "Kuwait City", label: "مدينة الكويت", lat: 29.3759, lon: 47.9774 }]},
+      "Hawalli": { label: "حولي", cities: [{ name: "Hawalli", label: "حولي", lat: 29.3328, lon: 48.0286 }]},
+      "Farwaniya": { label: "الفروانية", cities: [{ name: "Farwaniya", label: "الفروانية", lat: 29.2775, lon: 47.9586 }]},
+      "Ahmadi": { label: "الأحمدي", cities: [{ name: "Ahmadi", label: "الأحمدي", lat: 29.0769, lon: 48.0838 }]},
+      "Jahra": { label: "الجهراء", cities: [{ name: "Jahra", label: "الجهراء", lat: 29.3375, lon: 47.6581 }]},
+      "Mubarak Al-Kabeer": { label: "مبارك الكبير", cities: [{ name: "Mubarak Al-Kabeer", label: "مبارك الكبير", lat: 29.2572, lon: 48.0572 }]}
+    }
+  },
+  "Qatar": {
+    label: "قطر",
+    method: 10,
+    governorates: {
+      "Doha": { label: "الدوحة", cities: [{ name: "Doha", label: "الدوحة", lat: 25.2854, lon: 51.5310 }]},
+      "Al Rayyan": { label: "الريان", cities: [{ name: "Al Rayyan", label: "الريان", lat: 25.2522, lon: 51.4389 }]},
+      "Al Wakrah": { label: "الوكرة", cities: [{ name: "Al Wakrah", label: "الوكرة", lat: 25.1715, lon: 51.6034 }]},
+      "Al Khor": { label: "الخور", cities: [{ name: "Al Khor", label: "الخور", lat: 25.6804, lon: 51.4969 }]},
+      "Al Shamal": { label: "الشمال", cities: [{ name: "Madinat ash Shamal", label: "مدينة الشمال", lat: 26.1293, lon: 51.2009 }]},
+      "Umm Salal": { label: "أم صلال", cities: [{ name: "Umm Salal", label: "أم صلال", lat: 25.4106, lon: 51.4064 }]},
+      "Al Daayen": { label: "الضعاين", cities: [{ name: "Al Daayen", label: "الضعاين", lat: 25.5785, lon: 51.4821 }]},
+      "Al-Shahaniya": { label: "الشحانية", cities: [{ name: "Al-Shahaniya", label: "الشحانية", lat: 25.3706, lon: 51.2226 }]}
+    }
+  },
+  "Bahrain": {
+    label: "البحرين",
+    method: 8,
+    governorates: {
+      "Capital": { label: "العاصمة", cities: [{ name: "Manama", label: "المنامة", lat: 26.2285, lon: 50.5860 }]},
+      "Muharraq": { label: "المحرق", cities: [{ name: "Muharraq", label: "المحرق", lat: 26.2572, lon: 50.6119 }]},
+      "Northern": { label: "الشمالية", cities: [{ name: "Budaiya", label: "البديع", lat: 26.2156, lon: 50.4494 }]},
+      "Southern": { label: "الجنوبية", cities: [{ name: "Riffa", label: "الرفاع", lat: 26.1300, lon: 50.5550 }]}
+    }
+  },
+  "Oman": {
+    label: "عُمان",
+    method: 8,
+    governorates: {
+      "Muscat": { label: "مسقط", cities: [{ name: "Muscat", label: "مسقط", lat: 23.5880, lon: 58.3829 }]},
+      "Dhofar": { label: "ظفار", cities: [{ name: "Salalah", label: "صلالة", lat: 17.0151, lon: 54.0924 }]},
+      "Al Batinah North": { label: "شمال الباطنة", cities: [{ name: "Sohar", label: "صحار", lat: 24.3461, lon: 56.7075 }]},
+      "Al Batinah South": { label: "جنوب الباطنة", cities: [{ name: "Rustaq", label: "الرستاق", lat: 23.3908, lon: 57.4244 }]},
+      "Ad Dakhiliyah": { label: "الداخلية", cities: [{ name: "Nizwa", label: "نزوى", lat: 22.9333, lon: 57.5333 }]},
+      "Ash Sharqiyah North": { label: "شمال الشرقية", cities: [{ name: "Ibra", label: "إبراء", lat: 22.6906, lon: 58.5334 }]},
+      "Ash Sharqiyah South": { label: "جنوب الشرقية", cities: [{ name: "Sur", label: "صور", lat: 22.5667, lon: 59.5289 }]},
+      "Ad Dhahirah": { label: "الظاهرة", cities: [{ name: "Ibri", label: "عبري", lat: 23.2257, lon: 56.5157 }]},
+      "Al Buraimi": { label: "البريمي", cities: [{ name: "Al Buraimi", label: "البريمي", lat: 24.2509, lon: 55.7931 }]},
+      "Musandam": { label: "مسندم", cities: [{ name: "Khasab", label: "خصب", lat: 26.1799, lon: 56.2477 }]},
+      "Al Wusta": { label: "الوسطى", cities: [{ name: "Haima", label: "هيماء", lat: 19.9593, lon: 56.2757 }]}
+    }
+  },
+  "Jordan": {
+    label: "الأردن",
+    method: 3,
+    governorates: {
+      "Amman": { label: "عمّان", cities: [{ name: "Amman", label: "عمّان", lat: 31.9454, lon: 35.9284 }]},
+      "Irbid": { label: "إربد", cities: [{ name: "Irbid", label: "إربد", lat: 32.5556, lon: 35.8500 }]},
+      "Zarqa": { label: "الزرقاء", cities: [{ name: "Zarqa", label: "الزرقاء", lat: 32.0728, lon: 36.0880 }]},
+      "Balqa": { label: "البلقاء", cities: [{ name: "Salt", label: "السلط", lat: 32.0392, lon: 35.7272 }]},
+      "Madaba": { label: "مادبا", cities: [{ name: "Madaba", label: "مادبا", lat: 31.7197, lon: 35.7956 }]},
+      "Karak": { label: "الكرك", cities: [{ name: "Karak", label: "الكرك", lat: 31.1853, lon: 35.7048 }]},
+      "Tafilah": { label: "الطفيلة", cities: [{ name: "Tafilah", label: "الطفيلة", lat: 30.8375, lon: 35.6044 }]},
+      "Ma'an": { label: "معان", cities: [{ name: "Ma'an", label: "معان", lat: 30.1962, lon: 35.7340 }]},
+      "Aqaba": { label: "العقبة", cities: [{ name: "Aqaba", label: "العقبة", lat: 29.5321, lon: 35.0063 }]},
+      "Jerash": { label: "جرش", cities: [{ name: "Jerash", label: "جرش", lat: 32.2747, lon: 35.8961 }]},
+      "Ajloun": { label: "عجلون", cities: [{ name: "Ajloun", label: "عجلون", lat: 32.3326, lon: 35.7517 }]},
+      "Mafraq": { label: "المفرق", cities: [{ name: "Mafraq", label: "المفرق", lat: 32.3429, lon: 36.2080 }]}
+    }
+  },
+  "Palestine": {
+    label: "فلسطين",
+    method: 3,
+    governorates: {
+      "Jerusalem": { label: "القدس", cities: [{ name: "Jerusalem", label: "القدس", lat: 31.7683, lon: 35.2137 }]},
+      "Gaza": { label: "غزة", cities: [{ name: "Gaza", label: "غزة", lat: 31.5017, lon: 34.4668 }]},
+      "Ramallah": { label: "رام الله والبيرة", cities: [{ name: "Ramallah", label: "رام الله", lat: 31.9038, lon: 35.2034 }]},
+      "Nablus": { label: "نابلس", cities: [{ name: "Nablus", label: "نابلس", lat: 32.2211, lon: 35.2544 }]},
+      "Hebron": { label: "الخليل", cities: [{ name: "Hebron", label: "الخليل", lat: 31.5326, lon: 35.0998 }]},
+      "Bethlehem": { label: "بيت لحم", cities: [{ name: "Bethlehem", label: "بيت لحم", lat: 31.7054, lon: 35.2024 }]},
+      "Jenin": { label: "جنين", cities: [{ name: "Jenin", label: "جنين", lat: 32.4607, lon: 35.2974 }]},
+      "Tulkarm": { label: "طولكرم", cities: [{ name: "Tulkarm", label: "طولكرم", lat: 32.3104, lon: 35.0286 }]},
+      "Qalqilya": { label: "قلقيلية", cities: [{ name: "Qalqilya", label: "قلقيلية", lat: 32.1897, lon: 34.9706 }]},
+      "Jericho": { label: "أريحا", cities: [{ name: "Jericho", label: "أريحا", lat: 31.8611, lon: 35.4618 }]},
+      "Khan Yunis": { label: "خان يونس", cities: [{ name: "Khan Yunis", label: "خان يونس", lat: 31.3462, lon: 34.3063 }]},
+      "Rafah": { label: "رفح", cities: [{ name: "Rafah", label: "رفح", lat: 31.2969, lon: 34.2435 }]}
+    }
+  },
+  "Lebanon": {
+    label: "لبنان",
+    method: 3,
+    governorates: {
+      "Beirut": { label: "بيروت", cities: [{ name: "Beirut", label: "بيروت", lat: 33.8938, lon: 35.5018 }]},
+      "Mount Lebanon": { label: "جبل لبنان", cities: [{ name: "Jounieh", label: "جونيه", lat: 33.9808, lon: 35.6178 }]},
+      "North": { label: "الشمال", cities: [{ name: "Tripoli", label: "طرابلس", lat: 34.4367, lon: 35.8497 }]},
+      "South": { label: "الجنوب", cities: [{ name: "Sidon", label: "صيدا", lat: 33.5571, lon: 35.3729 }]},
+      "Beqaa": { label: "البقاع", cities: [{ name: "Zahle", label: "زحلة", lat: 33.8463, lon: 35.9020 }]},
+      "Nabatieh": { label: "النبطية", cities: [{ name: "Nabatieh", label: "النبطية", lat: 33.3779, lon: 35.4839 }]},
+      "Akkar": { label: "عكار", cities: [{ name: "Halba", label: "حلبا", lat: 34.5428, lon: 36.0797 }]},
+      "Baalbek-Hermel": { label: "بعلبك الهرمل", cities: [{ name: "Baalbek", label: "بعلبك", lat: 34.0058, lon: 36.2181 }]}
+    }
+  },
+  "Syria": {
+    label: "سوريا",
+    method: 3,
+    governorates: {
+      "Damascus": { label: "دمشق", cities: [{ name: "Damascus", label: "دمشق", lat: 33.5138, lon: 36.2765 }]},
+      "Aleppo": { label: "حلب", cities: [{ name: "Aleppo", label: "حلب", lat: 36.2021, lon: 37.1343 }]},
+      "Homs": { label: "حمص", cities: [{ name: "Homs", label: "حمص", lat: 34.7324, lon: 36.7137 }]},
+      "Hama": { label: "حماة", cities: [{ name: "Hama", label: "حماة", lat: 35.1318, lon: 36.7578 }]},
+      "Latakia": { label: "اللاذقية", cities: [{ name: "Latakia", label: "اللاذقية", lat: 35.5317, lon: 35.7901 }]},
+      "Tartus": { label: "طرطوس", cities: [{ name: "Tartus", label: "طرطوس", lat: 34.8959, lon: 35.8867 }]},
+      "Idlib": { label: "إدلب", cities: [{ name: "Idlib", label: "إدلب", lat: 35.9306, lon: 36.6339 }]},
+      "Deir ez-Zor": { label: "دير الزور", cities: [{ name: "Deir ez-Zor", label: "دير الزور", lat: 35.3359, lon: 40.1408 }]},
+      "Raqqa": { label: "الرقة", cities: [{ name: "Raqqa", label: "الرقة", lat: 35.9594, lon: 39.0079 }]},
+      "Al-Hasakah": { label: "الحسكة", cities: [{ name: "Al-Hasakah", label: "الحسكة", lat: 36.5072, lon: 40.7485 }]},
+      "Daraa": { label: "درعا", cities: [{ name: "Daraa", label: "درعا", lat: 32.6189, lon: 36.1021 }]},
+      "As-Suwayda": { label: "السويداء", cities: [{ name: "As-Suwayda", label: "السويداء", lat: 32.7090, lon: 36.5695 }]},
+      "Quneitra": { label: "القنيطرة", cities: [{ name: "Quneitra", label: "القنيطرة", lat: 33.1260, lon: 35.8246 }]}
+    }
+  },
+  "Iraq": {
+    label: "العراق",
+    method: 3,
+    governorates: {
+      "Baghdad": { label: "بغداد", cities: [{ name: "Baghdad", label: "بغداد", lat: 33.3152, lon: 44.3661 }]},
+      "Basra": { label: "البصرة", cities: [{ name: "Basra", label: "البصرة", lat: 30.5085, lon: 47.7804 }]},
+      "Nineveh": { label: "نينوى", cities: [{ name: "Mosul", label: "الموصل", lat: 36.3489, lon: 43.1577 }]},
+      "Erbil": { label: "أربيل", cities: [{ name: "Erbil", label: "أربيل", lat: 36.1901, lon: 43.9930 }]},
+      "Sulaymaniyah": { label: "السليمانية", cities: [{ name: "Sulaymaniyah", label: "السليمانية", lat: 35.5558, lon: 45.4351 }]},
+      "Duhok": { label: "دهوك", cities: [{ name: "Duhok", label: "دهوك", lat: 36.8669, lon: 42.9503 }]},
+      "Kirkuk": { label: "كركوك", cities: [{ name: "Kirkuk", label: "كركوك", lat: 35.4681, lon: 44.3922 }]},
+      "Najaf": { label: "النجف", cities: [{ name: "Najaf", label: "النجف", lat: 31.9985, lon: 44.3398 }]},
+      "Karbala": { label: "كربلاء", cities: [{ name: "Karbala", label: "كربلاء", lat: 32.6027, lon: 44.0197 }]},
+      "Babil": { label: "بابل", cities: [{ name: "Hillah", label: "الحلة", lat: 32.4722, lon: 44.4211 }]},
+      "Anbar": { label: "الأنبار", cities: [{ name: "Ramadi", label: "الرمادي", lat: 33.4258, lon: 43.2992 }]},
+      "Diyala": { label: "ديالى", cities: [{ name: "Baqubah", label: "بعقوبة", lat: 33.7481, lon: 44.6056 }]},
+      "Saladin": { label: "صلاح الدين", cities: [{ name: "Tikrit", label: "تكريت", lat: 34.6158, lon: 43.6786 }]},
+      "Wasit": { label: "واسط", cities: [{ name: "Kut", label: "الكوت", lat: 32.5128, lon: 45.8182 }]},
+      "Dhi Qar": { label: "ذي قار", cities: [{ name: "Nasiriyah", label: "الناصرية", lat: 31.0439, lon: 46.2575 }]},
+      "Maysan": { label: "ميسان", cities: [{ name: "Amarah", label: "العمارة", lat: 31.8356, lon: 47.1448 }]},
+      "Al-Qadisiyyah": { label: "القادسية", cities: [{ name: "Diwaniyah", label: "الديوانية", lat: 31.9879, lon: 44.9247 }]},
+      "Muthanna": { label: "المثنى", cities: [{ name: "Samawah", label: "السماوة", lat: 31.3320, lon: 45.2944 }]}
+    }
+  },
+  "Yemen": {
+    label: "اليمن",
+    method: 4,
+    governorates: {
+      "Sanaa": { label: "صنعاء", cities: [{ name: "Sanaa", label: "صنعاء", lat: 15.3694, lon: 44.1910 }]},
+      "Aden": { label: "عدن", cities: [{ name: "Aden", label: "عدن", lat: 12.7855, lon: 45.0187 }]},
+      "Taiz": { label: "تعز", cities: [{ name: "Taiz", label: "تعز", lat: 13.5789, lon: 44.0219 }]},
+      "Hadramaut": { label: "حضرموت", cities: [{ name: "Mukalla", label: "المكلا", lat: 14.5425, lon: 49.1242 }]},
+      "Ibb": { label: "إب", cities: [{ name: "Ibb", label: "إب", lat: 13.9667, lon: 44.1667 }]},
+      "Hodeidah": { label: "الحديدة", cities: [{ name: "Al Hudaydah", label: "الحديدة", lat: 14.7979, lon: 42.9540 }]},
+      "Marib": { label: "مأرب", cities: [{ name: "Marib", label: "مأرب", lat: 15.4620, lon: 45.3260 }]}
+    }
+  },
+  "Sudan": {
+    label: "السودان",
+    method: 5,
+    governorates: {
+      "Khartoum": { label: "الخرطوم", cities: [
+        { name: "Khartoum", label: "الخرطوم", lat: 15.5007, lon: 32.5599 },
+        { name: "Omdurman", label: "أم درمان", lat: 15.6445, lon: 32.4777 }
+      ]},
+      "Gezira": { label: "الجزيرة", cities: [{ name: "Wad Madani", label: "ود مدني", lat: 14.4012, lon: 33.5199 }]},
+      "Red Sea": { label: "البحر الأحمر", cities: [{ name: "Port Sudan", label: "بورتسودان", lat: 19.6158, lon: 37.2164 }]},
+      "Kassala": { label: "كسلا", cities: [{ name: "Kassala", label: "كسلا", lat: 15.4510, lon: 36.3996 }]},
+      "North Darfur": { label: "شمال دارفور", cities: [{ name: "El Fasher", label: "الفاشر", lat: 13.6279, lon: 25.3494 }]},
+      "River Nile": { label: "نهر النيل", cities: [{ name: "Atbara", label: "عطبرة", lat: 17.7022, lon: 33.9864 }]}
+    }
+  },
+  "Libya": {
+    label: "ليبيا",
+    method: 5,
+    governorates: {
+      "Tripoli": { label: "طرابلس", cities: [{ name: "Tripoli", label: "طرابلس", lat: 32.8872, lon: 13.1913 }]},
+      "Benghazi": { label: "بنغازي", cities: [{ name: "Benghazi", label: "بنغازي", lat: 32.1194, lon: 20.0868 }]},
+      "Misrata": { label: "مصراتة", cities: [{ name: "Misrata", label: "مصراتة", lat: 32.3754, lon: 15.0925 }]},
+      "Zawiya": { label: "الزاوية", cities: [{ name: "Zawiya", label: "الزاوية", lat: 32.7571, lon: 12.7276 }]},
+      "Sebha": { label: "سبها", cities: [{ name: "Sebha", label: "سبها", lat: 27.0377, lon: 14.4283 }]}
+    }
+  },
+  "Tunisia": {
+    label: "تونس",
+    method: 3,
+    governorates: {
+      "Tunis": { label: "تونس", cities: [{ name: "Tunis", label: "تونس", lat: 36.8065, lon: 10.1815 }]},
+      "Sfax": { label: "صفاقس", cities: [{ name: "Sfax", label: "صفاقس", lat: 34.7406, lon: 10.7603 }]},
+      "Sousse": { label: "سوسة", cities: [{ name: "Sousse", label: "سوسة", lat: 35.8256, lon: 10.6084 }]},
+      "Kairouan": { label: "القيروان", cities: [{ name: "Kairouan", label: "القيروان", lat: 35.6781, lon: 10.0963 }]},
+      "Bizerte": { label: "بنزرت", cities: [{ name: "Bizerte", label: "بنزرت", lat: 37.2746, lon: 9.8739 }]},
+      "Gabes": { label: "قابس", cities: [{ name: "Gabes", label: "قابس", lat: 33.8815, lon: 10.0982 }]}
+    }
+  },
+  "Algeria": {
+    label: "الجزائر",
+    method: 3,
+    governorates: {
+      "Algiers": { label: "الجزائر", cities: [{ name: "Algiers", label: "الجزائر", lat: 36.7538, lon: 3.0588 }]},
+      "Oran": { label: "وهران", cities: [{ name: "Oran", label: "وهران", lat: 35.6969, lon: -0.6331 }]},
+      "Constantine": { label: "قسنطينة", cities: [{ name: "Constantine", label: "قسنطينة", lat: 36.3650, lon: 6.6147 }]},
+      "Annaba": { label: "عنابة", cities: [{ name: "Annaba", label: "عنابة", lat: 36.9000, lon: 7.7667 }]},
+      "Blida": { label: "البليدة", cities: [{ name: "Blida", label: "البليدة", lat: 36.4700, lon: 2.8300 }]},
+      "Setif": { label: "سطيف", cities: [{ name: "Setif", label: "سطيف", lat: 36.1898, lon: 5.4108 }]},
+      "Tlemcen": { label: "تلمسان", cities: [{ name: "Tlemcen", label: "تلمسان", lat: 34.8783, lon: -1.3150 }]}
+    }
+  },
+  "Morocco": {
+    label: "المغرب",
+    method: 3,
+    governorates: {
+      "Rabat-Sale-Kenitra": { label: "الرباط سلا القنيطرة", cities: [
+        { name: "Rabat", label: "الرباط", lat: 34.0209, lon: -6.8416 },
+        { name: "Kenitra", label: "القنيطرة", lat: 34.2610, lon: -6.5802 }
+      ]},
+      "Casablanca-Settat": { label: "الدار البيضاء سطات", cities: [
+        { name: "Casablanca", label: "الدار البيضاء", lat: 33.5731, lon: -7.5898 }
+      ]},
+      "Fes-Meknes": { label: "فاس مكناس", cities: [
+        { name: "Fes", label: "فاس", lat: 34.0181, lon: -5.0078 },
+        { name: "Meknes", label: "مكناس", lat: 33.8935, lon: -5.5473 }
+      ]},
+      "Marrakech-Safi": { label: "مراكش آسفي", cities: [
+        { name: "Marrakech", label: "مراكش", lat: 31.6295, lon: -7.9811 }
+      ]},
+      "Tanger-Tetouan-Al Hoceima": { label: "طنجة تطوان الحسيمة", cities: [
+        { name: "Tangier", label: "طنجة", lat: 35.7595, lon: -5.8340 }
+      ]},
+      "Souss-Massa": { label: "سوس ماسة", cities: [
+        { name: "Agadir", label: "أكادير", lat: 30.4278, lon: -9.5981 }
+      ]}
+    }
+  },
+  "Turkey": {
+    label: "تركيا",
+    method: 13,
+    governorates: {
+      "Istanbul": { label: "إسطنبول", cities: [{ name: "Istanbul", label: "إسطنبول", lat: 41.0082, lon: 28.9784 }]},
+      "Ankara": { label: "أنقرة", cities: [{ name: "Ankara", label: "أنقرة", lat: 39.9334, lon: 32.8597 }]},
+      "Izmir": { label: "إزمير", cities: [{ name: "Izmir", label: "إزمير", lat: 38.4237, lon: 27.1428 }]},
+      "Bursa": { label: "بورصة", cities: [{ name: "Bursa", label: "بورصة", lat: 40.1885, lon: 29.0610 }]},
+      "Antalya": { label: "أنطاليا", cities: [{ name: "Antalya", label: "أنطاليا", lat: 36.8969, lon: 30.7133 }]},
+      "Konya": { label: "قونية", cities: [{ name: "Konya", label: "قونية", lat: 37.8746, lon: 32.4932 }]},
+      "Gaziantep": { label: "غازي عنتاب", cities: [{ name: "Gaziantep", label: "غازي عنتاب", lat: 37.0662, lon: 37.3833 }]},
+      "Trabzon": { label: "طرابزون", cities: [{ name: "Trabzon", label: "طرابزون", lat: 41.0027, lon: 39.7168 }]}
+    }
+  },
+  "Indonesia": {
+    label: "إندونيسيا",
+    method: 20,
+    governorates: {
+      "Jakarta": { label: "جاكرتا", cities: [{ name: "Jakarta", label: "جاكرتا", lat: -6.2088, lon: 106.8456 }]},
+      "West Java": { label: "جاوة الغربية", cities: [{ name: "Bandung", label: "باندونغ", lat: -6.9175, lon: 107.6191 }]},
+      "East Java": { label: "جاوة الشرقية", cities: [{ name: "Surabaya", label: "سورابايا", lat: -7.2575, lon: 112.7521 }]},
+      "North Sumatra": { label: "سومطرة الشمالية", cities: [{ name: "Medan", label: "ميدان", lat: 3.5952, lon: 98.6722 }]}
+    }
+  },
+  "Malaysia": {
+    label: "ماليزيا",
+    method: 3,
+    governorates: {
+      "Kuala Lumpur": { label: "كوالالمبور", cities: [{ name: "Kuala Lumpur", label: "كوالالمبور", lat: 3.1390, lon: 101.6869 }]},
+      "Selangor": { label: "سلاغور", cities: [{ name: "Shah Alam", label: "شاه علم", lat: 3.0733, lon: 101.5185 }]},
+      "Penang": { label: "بينانغ", cities: [{ name: "George Town", label: "جورج تاون", lat: 5.4141, lon: 100.3288 }]},
+      "Johor": { label: "جوهر", cities: [{ name: "Johor Bahru", label: "جوهر بهرو", lat: 1.4927, lon: 103.7414 }]}
+    }
+  },
+  "Pakistan": {
+    label: "باكستان",
+    method: 1,
+    governorates: {
+      "Islamabad": { label: "إسلام آباد", cities: [{ name: "Islamabad", label: "إسلام آباد", lat: 33.6844, lon: 73.0479 }]},
+      "Punjab": { label: "البنجاب", cities: [{ name: "Lahore", label: "لاهور", lat: 31.5204, lon: 74.3587 }]},
+      "Sindh": { label: "السند", cities: [{ name: "Karachi", label: "كراتشي", lat: 24.8607, lon: 67.0011 }]},
+      "Khyber Pakhtunkhwa": { label: "خيبر بختونخوا", cities: [{ name: "Peshawar", label: "بيشاور", lat: 34.0151, lon: 71.5249 }]}
+    }
+  },
+  "India": {
+    label: "الهند",
+    method: 1,
+    governorates: {
+      "Delhi": { label: "دلهي", cities: [{ name: "New Delhi", label: "نيودلهي", lat: 28.6139, lon: 77.2090 }]},
+      "Maharashtra": { label: "ماهاراشترا", cities: [{ name: "Mumbai", label: "مومباي", lat: 19.0760, lon: 72.8777 }]},
+      "Telangana": { label: "تيلانغانا", cities: [{ name: "Hyderabad", label: "حيدر آباد", lat: 17.3850, lon: 78.4867 }]},
+      "Uttar Pradesh": { label: "أوتار براديش", cities: [{ name: "Lucknow", label: "لكناو", lat: 26.8467, lon: 80.9462 }]}
+    }
+  },
+  "United Kingdom": {
+    label: "المملكة المتحدة",
+    method: 2,
+    governorates: {
+      "Greater London": { label: "لندن الكبرى", cities: [{ name: "London", label: "لندن", lat: 51.5072, lon: -0.1276 }]},
+      "West Midlands": { label: "ميدلاندز الغربية", cities: [{ name: "Birmingham", label: "برمنغهام", lat: 52.4862, lon: -1.8904 }]},
+      "Greater Manchester": { label: "مانشستر الكبرى", cities: [{ name: "Manchester", label: "مانشستر", lat: 53.4808, lon: -2.2426 }]},
+      "Scotland": { label: "اسكتلندا", cities: [{ name: "Edinburgh", label: "إدنبرة", lat: 55.9533, lon: -3.1883 }]}
+    }
+  },
+  "United States": {
+    label: "الولايات المتحدة",
+    method: 2,
+    governorates: {
+      "New York": { label: "نيويورك", cities: [{ name: "New York", label: "نيويورك", lat: 40.7128, lon: -74.0060 }]},
+      "California": { label: "كاليفورنيا", cities: [
+        { name: "Los Angeles", label: "لوس أنجلوس", lat: 34.0522, lon: -118.2437 },
+        { name: "San Francisco", label: "سان فرانسيسكو", lat: 37.7749, lon: -122.4194 }
+      ]},
+      "Illinois": { label: "إلينوي", cities: [{ name: "Chicago", label: "شيكاغو", lat: 41.8781, lon: -87.6298 }]},
+      "Texas": { label: "تكساس", cities: [
+        { name: "Houston", label: "هيوستن", lat: 29.7604, lon: -95.3698 },
+        { name: "Dallas", label: "دالاس", lat: 32.7767, lon: -96.7970 }
+      ]},
+      "Michigan": { label: "ميشيغان", cities: [{ name: "Dearborn", label: "ديربورن", lat: 42.3223, lon: -83.1763 }]},
+      "Florida": { label: "فلوريدا", cities: [{ name: "Miami", label: "ميامي", lat: 25.7617, lon: -80.1918 }]}
+    }
+  },
+  "Canada": {
+    label: "كندا",
+    method: 2,
+    governorates: {
+      "Ontario": { label: "أونتاريو", cities: [
+        { name: "Toronto", label: "تورونتو", lat: 43.6532, lon: -79.3832 },
+        { name: "Ottawa", label: "أوتاوا", lat: 45.4215, lon: -75.6972 }
+      ]},
+      "Quebec": { label: "كيبيك", cities: [{ name: "Montreal", label: "مونتريال", lat: 45.5017, lon: -73.5673 }]},
+      "British Columbia": { label: "كولومبيا البريطانية", cities: [{ name: "Vancouver", label: "فانكوفر", lat: 49.2827, lon: -123.1207 }]}
+    }
+  },
+  "France": {
+    label: "فرنسا",
+    method: 12,
+    governorates: {
+      "Ile-de-France": { label: "إيل دو فرانس", cities: [{ name: "Paris", label: "باريس", lat: 48.8566, lon: 2.3522 }]},
+      "Provence-Alpes-Cote d'Azur": { label: "بروفانس ألب كوت دازور", cities: [{ name: "Marseille", label: "مرسيليا", lat: 43.2965, lon: 5.3698 }]},
+      "Auvergne-Rhone-Alpes": { label: "أوفيرن رون ألب", cities: [{ name: "Lyon", label: "ليون", lat: 45.7640, lon: 4.8357 }]}
+    }
+  },
+  "Germany": {
+    label: "ألمانيا",
+    method: 3,
+    governorates: {
+      "Berlin": { label: "برلين", cities: [{ name: "Berlin", label: "برلين", lat: 52.5200, lon: 13.4050 }]},
+      "Bavaria": { label: "بافاريا", cities: [{ name: "Munich", label: "ميونخ", lat: 48.1351, lon: 11.5820 }]},
+      "Hesse": { label: "هيسن", cities: [{ name: "Frankfurt", label: "فرانكفورت", lat: 50.1109, lon: 8.6821 }]},
+      "North Rhine-Westphalia": { label: "شمال الراين وستفاليا", cities: [{ name: "Cologne", label: "كولونيا", lat: 50.9375, lon: 6.9603 }]}
+    }
+  }
+};
+
+var STORAGE_KEYS = {
+  LOCATION: "rattilhu_selected_location_v1",
+  PRAYERS: "rattilhu_cached_prayers_v1",
+  MUSHAF_PAGE: "rattilhu_mushaf_last_page_v1"
+};
+
+var activeReciterObject = recitersDataset[0];
+var selectedSurahIndex = 0;
+var currentFilterCategory = "all";
+var isLoopActive = false;
+
+var mediaEngine = document.getElementById('audioPlaybackCore');
+var deckPlayIcon = document.getElementById('deckPlayIcon');
+var trackProgressLine = document.getElementById('trackProgressLine');
+var btnTrackLoop = document.getElementById('btnTrackLoop');
+var btnNextTrack = document.getElementById('btnNextTrack');
+var deckTimelineWrapper = document.getElementById('deckTimelineWrapper');
+
+var currentPrayerTimings = null;
+var countdownIntervalId = null;
+
+var currentMushafPage = 1;
+var isMushafSwiping = false;
+var mushafSwipeStartX = 0;
+var mushafSwipeStartY = 0;
+var mushafSwipeDeltaX = 0;
+var mushafResetTimer = null;
+
+function hideSplashScreen() {
+  var splash = document.getElementById('appSplashScreen');
+  if (splash) {
+    splash.classList.add('splash-hide');
+  }
+}
+
+function safeStorageGet(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function safeStorageSet(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+
+function initLocationSelectors() {
+  var countrySel = document.getElementById('countrySelect');
+  var govSel = document.getElementById('governorateSelect');
+  var citySel = document.getElementById('citySelect');
+  if (!countrySel || !govSel || !citySel) return;
+
+  var savedLoc = null;
+  try {
+    var raw = safeStorageGet(STORAGE_KEYS.LOCATION);
+    if (raw) savedLoc = JSON.parse(raw);
+  } catch (e) {}
+
+  var defaultCountry = (savedLoc && locationsCatalog[savedLoc.country]) ? savedLoc.country : "Egypt";
+  var countryObj = locationsCatalog[defaultCountry];
+  var defaultGov = (savedLoc && countryObj.governorates[savedLoc.governorate]) ? savedLoc.governorate : Object.keys(countryObj.governorates)[0];
+  var govObj = countryObj.governorates[defaultGov];
+  var defaultCity = (savedLoc && govObj.cities.some(function (c) { return c.name === savedLoc.city; })) ? savedLoc.city : govObj.cities[0].name;
+
+  countrySel.innerHTML = Object.keys(locationsCatalog).map(function (key) {
+    return '<option value="' + key + '">' + locationsCatalog[key].label + '</option>';
+  }).join('');
+  countrySel.value = defaultCountry;
+
+  populateGovernorates(defaultCountry, defaultGov, defaultCity);
+  loadCachedOrFetchPrayers(defaultCountry, defaultGov, defaultCity);
+}
+
+function populateGovernorates(countryKey, selectedGov, selectedCity) {
+  var govSel = document.getElementById('governorateSelect');
+  var cObj = locationsCatalog[countryKey];
+  if (!cObj || !govSel) return;
+  var govKeys = Object.keys(cObj.governorates);
+  var targetGov = (selectedGov && cObj.governorates[selectedGov]) ? selectedGov : govKeys[0];
+
+  govSel.innerHTML = govKeys.map(function (gk) {
+    return '<option value="' + gk + '">' + cObj.governorates[gk].label + '</option>';
+  }).join('');
+  govSel.value = targetGov;
+
+  populateCities(countryKey, targetGov, selectedCity);
+}
+
+function populateCities(countryKey, govKey, selectedCity) {
+  var citySel = document.getElementById('citySelect');
+  var gObj = locationsCatalog[countryKey] && locationsCatalog[countryKey].governorates[govKey];
+  if (!gObj || !citySel) return;
+
+  var found = gObj.cities.some(function (c) { return c.name === selectedCity; });
+  var targetCity = found ? selectedCity : gObj.cities[0].name;
+
+  citySel.innerHTML = gObj.cities.map(function (c) {
+    return '<option value="' + c.name + '">' + c.label + '</option>';
+  }).join('');
+  citySel.value = targetCity;
+}
+
+function handleCountryChange() {
+  var cKey = document.getElementById('countrySelect').value;
+  populateGovernorates(cKey);
+  var gKey = document.getElementById('governorateSelect').value;
+  var cityName = document.getElementById('citySelect').value;
+  persistAndFetchPrayers(cKey, gKey, cityName);
+}
+
+function handleGovernorateChange() {
+  var cKey = document.getElementById('countrySelect').value;
+  var gKey = document.getElementById('governorateSelect').value;
+  populateCities(cKey, gKey);
+  var cityName = document.getElementById('citySelect').value;
+  persistAndFetchPrayers(cKey, gKey, cityName);
+}
+
+function handleCityChange() {
+  var cKey = document.getElementById('countrySelect').value;
+  var gKey = document.getElementById('governorateSelect').value;
+  var cityName = document.getElementById('citySelect').value;
+  persistAndFetchPrayers(cKey, gKey, cityName);
+}
+
+function persistAndFetchPrayers(cKey, gKey, cityName) {
+  var cObj = locationsCatalog[cKey];
+  var gObj = cObj && cObj.governorates[gKey];
+  var cityObj = gObj && gObj.cities.find(function (c) { return c.name === cityName; });
+  if (!cObj || !gObj || !cityObj) return;
+
+  safeStorageSet(STORAGE_KEYS.LOCATION, JSON.stringify({
+    country: cKey,
+    governorate: gKey,
+    city: cityObj.name
+  }));
+
+  document.getElementById('prayerLocationLabel').innerText =
+    cityObj.label + " • " + gObj.label + " • " + cObj.label;
+
+  fetchPrayerTimes(cKey, cObj, gObj, cityObj);
+}
+
+function loadCachedOrFetchPrayers(cKey, gKey, cityName) {
+  var cObj = locationsCatalog[cKey];
+  var gObj = cObj && cObj.governorates[gKey];
+  var cityObj = gObj && gObj.cities.find(function (c) { return c.name === cityName; });
+  if (!cObj || !gObj || !cityObj) return;
+
+  document.getElementById('prayerLocationLabel').innerText =
+    cityObj.label + " • " + gObj.label + " • " + cObj.label;
+
+  try {
+    var rawCache = safeStorageGet(STORAGE_KEYS.PRAYERS);
+    if (rawCache) {
+      var parsed = JSON.parse(rawCache);
+      if (parsed && parsed.key === (cKey + "|" + gKey + "|" + cityObj.name) && parsed.timings) {
+        renderPrayerTimings(parsed.timings, parsed.dateInfo);
+      }
+    }
+  } catch (e) {}
+
+  fetchPrayerTimes(cKey, cObj, gObj, cityObj);
+}
+
+function cleanTimeString(str) {
+  if (!str) return "--:--";
+  return str.replace(/\s*\(.*\)\s*/g, "").trim().slice(0, 5);
+}
+
+async function fetchPrayerTimes(cKey, cObj, gObj, cityObj) {
+  try {
+    var url = "";
+    if (typeof cityObj.lat === "number" && typeof cityObj.lon === "number") {
+      url = "https://api.aladhan.com/v1/timings?latitude=" +
+        encodeURIComponent(cityObj.lat) +
+        "&longitude=" +
+        encodeURIComponent(cityObj.lon) +
+        "&method=" +
+        encodeURIComponent(cObj.method);
+    } else {
+      url = "https://api.aladhan.com/v1/timingsByCity?city=" +
+        encodeURIComponent(cityObj.name) +
+        "&country=" +
+        encodeURIComponent(cKey) +
+        "&method=" +
+        encodeURIComponent(cObj.method || 2);
+    }
+
+    var resp = await fetch(url);
+    var json = await resp.json();
+    if (!json || !json.data || !json.data.timings) return;
+
+    var t = json.data.timings;
+    var timings = {
+      Fajr: cleanTimeString(t.Fajr),
+      Sunrise: cleanTimeString(t.Sunrise),
+      Dhuhr: cleanTimeString(t.Dhuhr),
+      Asr: cleanTimeString(t.Asr),
+      Maghrib: cleanTimeString(t.Maghrib),
+      Isha: cleanTimeString(t.Isha)
+    };
+
+    var hijri = json.data.date && json.data.date.hijri ? json.data.date.hijri : null;
+    var gregorian = json.data.date && json.data.date.gregorian ? json.data.date.gregorian : null;
+    var dateInfo = "";
+    if (hijri && gregorian) {
+      dateInfo = hijri.day + " " + (hijri.month && hijri.month.ar ? hijri.month.ar : "") + " " + hijri.year + " هـ • " + gregorian.date;
+    }
+
+    safeStorageSet(STORAGE_KEYS.PRAYERS, JSON.stringify({
+      key: cKey + "|" + gObj.name + "|" + cityObj.name,
+      timings: timings,
+      dateInfo: dateInfo
+    }));
+
+    renderPrayerTimings(timings, dateInfo);
+  } catch (e) {}
+}
+
+var prayerOrderMeta = [
+  { key: "Fajr", label: "الفجر" },
+  { key: "Sunrise", label: "الشروق" },
+  { key: "Dhuhr", label: "الظهر" },
+  { key: "Asr", label: "العصر" },
+  { key: "Maghrib", label: "المغرب" },
+  { key: "Isha", label: "العشاء" }
+];
+
+function renderPrayerTimings(timings, dateInfo) {
+  currentPrayerTimings = timings;
+  var strip = document.getElementById('prayerTimesStrip');
+  var datesEl = document.getElementById('prayerDatesLabel');
+  if (datesEl && dateInfo) {
+    datesEl.innerText = dateInfo;
+  }
+  if (!strip) return;
+
+  var nextInfo = computeNextPrayer(timings);
+  strip.innerHTML = prayerOrderMeta.map(function (p) {
+    var isNext = nextInfo && nextInfo.key === p.key;
+    return '<div class="prayer-slot ' + (isNext ? 'next-prayer-slot' : '') + '">' +
+      '<span class="prayer-slot-name">' + p.label + '</span>' +
+      '<span class="prayer-slot-time">' + (timings[p.key] || '--:--') + '</span>' +
+      '</div>';
+  }).join('');
+
+  startPrayerCountdown();
+}
+
+function computeNextPrayer(timings) {
+  if (!timings) return null;
+  var now = new Date();
+  var nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
+  for (var i = 0; i < prayerOrderMeta.length; i++) {
+    var item = prayerOrderMeta[i];
+    var parts = (timings[item.key] || "").split(":");
+    if (parts.length < 2) continue;
+    var sec = parseInt(parts[0], 10) * 3600 + parseInt(parts[1], 10) * 60;
+    if (sec > nowSec) {
+      return { key: item.key, label: item.label, diffSec: sec - nowSec };
+    }
+  }
+
+  var fajrParts = (timings.Fajr || "05:00").split(":");
+  var fajrSec = (parseInt(fajrParts[0], 10) || 5) * 3600 + (parseInt(fajrParts[1], 10) || 0) * 60;
+  return { key: "Fajr", label: "الفجر", diffSec: (86400 - nowSec) + fajrSec };
+}
+
+function formatHMS(totalSec) {
+  var s = Math.max(0, Math.floor(totalSec));
+  var h = Math.floor(s / 3600);
+  var m = Math.floor((s % 3600) / 60);
+  var r = s % 60;
+  return [h, m, r].map(function (n) { return n < 10 ? "0" + n : String(n); }).join(":");
+}
+
+function startPrayerCountdown() {
+  if (countdownIntervalId) clearInterval(countdownIntervalId);
+  var tick = function () {
+    if (!currentPrayerTimings) return;
+    var next = computeNextPrayer(currentPrayerTimings);
+    if (!next) return;
+    var nameEl = document.getElementById('nextPrayerNameLabel');
+    var cdEl = document.getElementById('nextPrayerCountdown');
+    if (nameEl) nameEl.innerText = "القادمة: " + next.label;
+    if (cdEl) cdEl.innerText = formatHMS(next.diffSec);
+  };
+  tick();
+  countdownIntervalId = setInterval(tick, 1000);
+}
+
+function initApp() {
+  try {
+    renderRecitersGrid(recitersDataset);
+    initLocationSelectors();
+    initMushafControls();
+    btnTrackLoop.style.display = "none";
+    btnNextTrack.style.display = "none";
+    deckTimelineWrapper.style.visibility = "hidden";
+    setTimeout(hideSplashScreen, 850);
+  } catch (e) {
+    console.error(e);
+    hideSplashScreen();
+  }
+}
+
+window.addEventListener('load', function () {
+  setTimeout(hideSplashScreen, 750);
+});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
+function navigateToPage(pageId) {
+  document.querySelectorAll('.app-page').forEach(function (p) {
+    p.classList.remove('active-page');
+  });
+  var t = document.getElementById(pageId);
+  if (t) t.classList.add('active-page');
+  window.scrollTo(0, 0);
+}
+
+function renderRecitersGrid(list) {
+  var grid = document.getElementById('recitersDisplayGrid');
+  if (!grid) return;
+  var html = '';
+  list.forEach(function (r) {
+    var imgUrl = resolveAvatarUrl(r.img);
+    var avatar = r.flag
+      ? '<span style="font-size:26px;">' + r.flag + '</span>'
+      : (imgUrl
+        ? '<img src="' + imgUrl + '" alt="' + r.name + '" loading="lazy" onerror="this.outerHTML=\'<i class=&quot;' + r.icon + '&quot;></i>\'">'
+        : '<i class="' + r.icon + '"></i>');
+
+    if (r.isRadio) {
+      html += '<div class="reciter-item-node radio-live-box" onclick="playRadioDirectly(' + r.id + ')">' +
+        '<div class="radio-text-group"><div class="lbl-reciter-name"><span class="live-dot"></span> ' + r.name + '</div>' +
+        '<div class="lbl-reciter-desc">' + r.desc + '</div></div>' +
+        '<div class="avatar-mask-frame">' + avatar + '</div></div>';
+    } else {
+      html += '<div class="reciter-item-node" onclick="selectReciterAndOpenSurahs(' + r.id + ')">' +
+        '<div class="avatar-mask-frame">' + avatar + '</div>' +
+        '<div class="lbl-reciter-name">' + r.name + '</div>' +
+        '<div class="lbl-reciter-desc">' + r.desc + '</div></div>';
+    }
+  });
+  grid.innerHTML = html || '<div class="loading-box" style="grid-column:span 2;">لا توجد نتائج مطابقة</div>';
+}
+
+function runSearchFilter() {
+  var q = document.getElementById('searchBarField').value.trim().toLowerCase();
+  var scope = recitersDataset;
+  if (currentFilterCategory !== "all") {
+    scope = recitersDataset.filter(function (r) { return r.cat === currentFilterCategory; });
+  }
+  if (!q) {
+    renderRecitersGrid(scope);
+    return;
+  }
+  renderRecitersGrid(scope.filter(function (r) {
+    var nameMatch = (r.name || '').toLowerCase().indexOf(q) > -1;
+    var descMatch = (r.desc || '').toLowerCase().indexOf(q) > -1;
+    var bioMatch = getReciterBioText(r).toLowerCase().indexOf(q) > -1;
+    return nameMatch || descMatch || bioMatch;
+  }));
+}
+
+function setActiveNavTab(btn) {
+  document.querySelectorAll('.tab-item-button').forEach(function (b) {
+    b.classList.remove('tab-active');
+  });
+  if (btn) btn.classList.add('tab-active');
+}
+
+function filterByCat(cat, btn) {
+  currentFilterCategory = cat;
+  setActiveNavTab(btn);
+  document.getElementById('searchBarField').value = "";
+  navigateToPage('pageReciters');
+  if (cat === "all") renderRecitersGrid(recitersDataset);
+  else renderRecitersGrid(recitersDataset.filter(function (r) { return r.cat === cat; }));
+}
+
+function renderReciterShowcase(r) {
+  var photoBox = document.getElementById('reciterBigPhotoBox');
+  var nameEl = document.getElementById('reciterShowcaseName');
+  var bioEl = document.getElementById('reciterShowcaseBio');
+  if (!photoBox || !nameEl || !bioEl || !r) return;
+
+  var imgUrl = resolveAvatarUrl(r.img);
+  if (r.flag) {
+    photoBox.innerHTML = '<span style="font-size:64px;">' + r.flag + '</span>';
+  } else if (imgUrl) {
+    photoBox.innerHTML = '<img src="' + imgUrl + '" alt="' + r.name + '" onerror="this.outerHTML=\'<i class=&quot;' + (r.icon || 'fa-solid fa-microphone-lines') + '&quot;></i>\'">';
+  } else {
+    photoBox.innerHTML = '<i class="' + (r.icon || 'fa-solid fa-microphone-lines') + '"></i>';
+  }
+
+  nameEl.innerText = r.name;
+  bioEl.innerText = getReciterBioText(r);
+}
+
+function selectReciterAndOpenSurahs(id) {
+  activeReciterObject = recitersDataset.find(function (r) { return r.id === id; });
+  if (!activeReciterObject) return;
+  document.getElementById('surahPageTitle').innerText = activeReciterObject.name;
+  renderReciterShowcase(activeReciterObject);
+  buildSurahPlaylistRows();
+  navigateToPage('pageSurahs');
+}
+
+function openCurrentReciterSurahs() {
+  if (!activeReciterObject || activeReciterObject.isRadio) return;
+  document.getElementById('surahPageTitle').innerText = activeReciterObject.name;
+  renderReciterShowcase(activeReciterObject);
+  buildSurahPlaylistRows();
+  navigateToPage('pageSurahs');
+}
+
+function buildSurahPlaylistRows() {
+  var target = document.getElementById('surahRowsTarget');
+  if (!target) return;
+  var html = '';
+  surahIndexMap.forEach(function (s, idx) {
+    var isCurrent = !activeReciterObject.isRadio && idx === selectedSurahIndex && mediaEngine.src.indexOf(activeReciterObject.server) === 0;
+    html += '<div class="row-surah-item ' + (isCurrent ? 'active-playing' : '') + '" onclick="playSurahTrack(' + idx + ')">' +
+      '<div class="surah-meta-right"><div class="txt-surah-idx">' + parseInt(s.id, 10) + '</div>' +
+      '<div class="txt-surah-title-ar">سورة ' + s.ar + '</div></div>' +
+      '<div style="display:flex;align-items:center;gap:8px;"><span class="txt-surah-title-en">' + s.en + '</span>' +
+      '<div class="eq-animation-container"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div></div></div>';
+  });
+  target.innerHTML = html;
+}
+
+function updateDeckAvatar(r) {
+  var av = document.getElementById('deckAvatarIcon');
+  if (!av || !r) return;
+  var imgUrl = resolveAvatarUrl(r.img);
+  if (r.flag) {
+    av.innerHTML = '<span style="font-size:20px;">' + r.flag + '</span>';
+  } else if (imgUrl) {
+    av.innerHTML = '<img src="' + imgUrl + '" alt="' + r.name + '" style="width:100%;height:100%;object-fit:cover;border-radius:9px;" onerror="this.outerHTML=\'<i class=&quot;' + r.icon + '&quot;></i>\'">';
+  } else {
+    av.innerHTML = '<i class="' + r.icon + '"></i>';
+  }
+}
+
+function playRadioDirectly(id) {
+  var r = recitersDataset.find(function (item) { return item.id === id; });
+  if (!r) return;
+  activeReciterObject = r;
+  isLoopActive = false;
+  btnTrackLoop.classList.remove('loop-active');
+  btnTrackLoop.style.display = "none";
+  btnNextTrack.style.display = "none";
+  deckTimelineWrapper.style.visibility = "hidden";
+  trackProgressLine.style.width = "0%";
+  document.getElementById('deckSurahTitle').innerText = r.name;
+  document.getElementById('deckReciterName').innerText = r.desc || "بث مباشر";
+  updateDeckAvatar(r);
+  mediaEngine.loop = false;
+  mediaEngine.src = r.server;
+  mediaEngine.play().then(function () {
+    deckPlayIcon.className = 'fa-solid fa-pause';
+  }).catch(function () {
+    deckPlayIcon.className = 'fa-solid fa-play';
+  });
+}
+
+function playSurahTrack(idx) {
+  if (!activeReciterObject || activeReciterObject.isRadio) return;
+  if (idx < 0) idx = surahIndexMap.length - 1;
+  if (idx >= surahIndexMap.length) idx = 0;
+  selectedSurahIndex = idx;
+  var s = surahIndexMap[idx];
+  btnTrackLoop.style.display = "flex";
+  btnNextTrack.style.display = "flex";
+  deckTimelineWrapper.style.visibility = "visible";
+  document.getElementById('deckSurahTitle').innerText = "سورة " + s.ar;
+  document.getElementById('deckReciterName').innerText = activeReciterObject.name;
+  updateDeckAvatar(activeReciterObject);
+  mediaEngine.loop = isLoopActive;
+  mediaEngine.src = activeReciterObject.server + s.id + ".mp3";
+  mediaEngine.play().then(function () {
+    deckPlayIcon.className = 'fa-solid fa-pause';
+  }).catch(function () {
+    deckPlayIcon.className = 'fa-solid fa-play';
+  });
+  buildSurahPlaylistRows();
+}
+
+function handlePlayPauseClick() {
+  if (!mediaEngine.src) {
+    if (activeReciterObject && activeReciterObject.isRadio) {
+      playRadioDirectly(activeReciterObject.id);
+    } else {
+      playSurahTrack(selectedSurahIndex || 0);
+    }
+    return;
+  }
+  if (mediaEngine.paused) {
+    mediaEngine.play().then(function () {
+      deckPlayIcon.className = 'fa-solid fa-pause';
+    }).catch(function () {});
+  } else {
+    mediaEngine.pause();
+    deckPlayIcon.className = 'fa-solid fa-play';
+  }
+}
+
+function triggerNextTrack() {
+  if (!activeReciterObject || activeReciterObject.isRadio) return;
+  playSurahTrack(selectedSurahIndex + 1);
+}
+
+function toggleAudioLoop() {
+  if (!activeReciterObject || activeReciterObject.isRadio) return;
+  isLoopActive = !isLoopActive;
+  mediaEngine.loop = isLoopActive;
+  btnTrackLoop.classList.toggle('loop-active', isLoopActive);
+}
+
+mediaEngine.addEventListener('timeupdate', function () {
+  if (activeReciterObject && !activeReciterObject.isRadio && mediaEngine.duration) {
+    var pct = (mediaEngine.currentTime / mediaEngine.duration) * 100;
+    trackProgressLine.style.width = (isFinite(pct) ? pct : 0) + "%";
+  }
+});
+
+mediaEngine.addEventListener('ended', function () {
+  if (!activeReciterObject || activeReciterObject.isRadio) {
+    deckPlayIcon.className = 'fa-solid fa-play';
+    return;
+  }
+  if (!isLoopActive) {
+    triggerNextTrack();
+  }
+});
+
+/* Fullscreen 604-Page Mushaf Engine */
+function initMushafControls() {
+  var surahSel = document.getElementById('mushafSurahSelect');
+  var juzSel = document.getElementById('mushafJuzSelect');
+  if (surahSel) {
+    surahSel.innerHTML = surahIndexMap.map(function (s, i) {
+      return '<option value="' + s.page + '">' + (i + 1) + '. ' + s.ar + '</option>';
+    }).join('');
+  }
+  if (juzSel) {
+    juzSel.innerHTML = juzStartPages.map(function (p, i) {
+      return '<option value="' + p + '">الجزء ' + (i + 1) + '</option>';
+    }).join('');
+  }
+
+  var savedPage = parseInt(safeStorageGet(STORAGE_KEYS.MUSHAF_PAGE) || "1", 10);
+  if (!isFinite(savedPage) || savedPage < 1 || savedPage > 604) savedPage = 1;
+  currentMushafPage = savedPage;
+
+  attachMushafSwipeListeners();
+}
+
+function getMushafPageSources(pageNum) {
+  var p = Math.max(1, Math.min(604, pageNum));
+  var padded = String(p).padStart(3, "0");
+  return [
+    "https://android.quran.com/data/width_1024/page" + padded + ".png",
+    "https://quran.ksu.edu.sa/png_big/page" + p + ".png",
+    "https://everyayah.com/data/QuranPages_1200/" + padded + ".png",
+    "https://cdn.islamic.network/quran/images/high-resolution/page" + p + ".png"
+  ];
+}
+
+function getSurahForPage(pageNum) {
+  var active = surahIndexMap[0];
+  for (var i = 0; i < surahIndexMap.length; i++) {
+    if (surahIndexMap[i].page <= pageNum) {
+      active = surahIndexMap[i];
+    } else {
+      break;
+    }
+  }
+  return active;
+}
+
+function getJuzForPage(pageNum) {
+  var juz = 1;
+  for (var i = 0; i < juzStartPages.length; i++) {
+    if (juzStartPages[i] <= pageNum) {
+      juz = i + 1;
+    } else {
+      break;
+    }
+  }
+  return juz;
+}
+
+function preloadNeighborMushafPages(pageNum) {
+  [pageNum - 1, pageNum + 1].forEach(function (n) {
+    if (n >= 1 && n <= 604) {
+      var urls = getMushafPageSources(n);
+      var preImg = new Image();
+      preImg.src = urls[0];
+    }
+  });
+}
+
+function syncMushafSelectors(pageNum) {
+  var surahSel = document.getElementById('mushafSurahSelect');
+  var juzSel = document.getElementById('mushafJuzSelect');
+  var activeSurah = getSurahForPage(pageNum);
+  var activeJuz = getJuzForPage(pageNum);
+
+  if (surahSel) surahSel.value = String(activeSurah.page);
+  if (juzSel) juzSel.value = String(juzStartPages[activeJuz - 1]);
+
+  var counterEl = document.getElementById('mushafPageCounter');
+  var subEl = document.getElementById('mushafPageSub');
+  if (counterEl) counterEl.innerText = "صفحة " + pageNum + " / 604";
+  if (subEl) subEl.innerText = "الجزء " + activeJuz + " • سورة " + activeSurah.ar;
+}
+
+async function loadMushafTextFallback(pageNum, statusBox, statusText, retryBtn) {
+  var fallbackBox = document.getElementById('mushafTextFallback');
+  if (!fallbackBox) return;
+  try {
+    var resp = await fetch("https://api.alquran.cloud/v1/page/" + pageNum + "/quran-uthmani");
+    var json = await resp.json();
+    if (!json || !json.data || !Array.isArray(json.data.ayahs) || !json.data.ayahs.length) {
+      throw new Error("Empty page data");
+    }
+    var lastSurahNum = null;
+    var html = "";
+    json.data.ayahs.forEach(function (a) {
+      if (a.surah && a.surah.number !== lastSurahNum) {
+        lastSurahNum = a.surah.number;
+        html += '<div class="mushaf-surah-banner">' + a.surah.name + '</div>';
+      }
+      html += '<span>' + a.text + '<span class="mushaf-ayah-num">' + a.numberInSurah + '</span></span> ';
+    });
+    fallbackBox.innerHTML = html;
+    fallbackBox.scrollTop = 0;
+    fallbackBox.classList.add('active');
+    if (statusBox) statusBox.classList.add('hidden');
+  } catch (e) {
+    if (statusText) statusText.innerText = "تعذر تحميل الصفحة. تحقق من الاتصال بالإنترنت.";
+    if (retryBtn) retryBtn.style.display = "inline-block";
+  }
+}
+
+function renderMushafPage(pageNum, forceRetry) {
+  var p = Math.max(1, Math.min(604, parseInt(pageNum, 10) || 1));
+  currentMushafPage = p;
+  safeStorageSet(STORAGE_KEYS.MUSHAF_PAGE, String(p));
+  syncMushafSelectors(p);
+
+  var img = document.getElementById('mushafPageImg');
+  var fallbackBox = document.getElementById('mushafTextFallback');
+  var statusBox = document.getElementById('mushafPageStatus');
+  var statusText = document.getElementById('mushafStatusText');
+  var retryBtn = document.getElementById('mushafRetryBtn');
+  if (!img || !statusBox) return;
+
+  if (fallbackBox) {
+    fallbackBox.classList.remove('active');
+    fallbackBox.innerHTML = "";
+  }
+  img.style.display = "block";
+  statusBox.classList.remove('hidden');
+  if (retryBtn) retryBtn.style.display = "none";
+  if (statusText) statusText.innerText = "جارٍ تحميل صفحة " + p + "...";
+
+  var candidates = getMushafPageSources(p);
+  var attemptIdx = 0;
+  var loadToken = Date.now() + "_" + p;
+  img.dataset.loadToken = loadToken;
+
+  function tryNextSource() {
+    if (img.dataset.loadToken !== loadToken) return;
+    if (attemptIdx >= candidates.length) {
+      img.style.display = "none";
+      loadMushafTextFallback(p, statusBox, statusText, retryBtn);
+      return;
+    }
+    var srcUrl = candidates[attemptIdx++];
+    if (forceRetry) {
+      srcUrl += (srcUrl.indexOf("?") === -1 ? "?" : "&") + "r=" + Date.now();
+    }
+    var timeoutId = setTimeout(function () {
+      if (img.dataset.loadToken === loadToken && !img.complete) {
+        tryNextSource();
+      }
+    }, 4500);
+
+    img.onload = function () {
+      clearTimeout(timeoutId);
+      if (img.dataset.loadToken !== loadToken) return;
+      if (img.naturalWidth === 0) {
+        tryNextSource();
+        return;
+      }
+      statusBox.classList.add('hidden');
+      preloadNeighborMushafPages(p);
+    };
+    img.onerror = function () {
+      clearTimeout(timeoutId);
+      if (img.dataset.loadToken !== loadToken) return;
+      tryNextSource();
+    };
+    img.src = srcUrl;
+  }
+
+  tryNextSource();
+}
+
+function openMushafReader() {
+  var overlay = document.getElementById('mushafFullscreenOverlay');
+  if (!overlay) return;
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  resetMushafFrameTransform();
+  renderMushafPage(currentMushafPage, false);
+}
+
+function closeMushafReader() {
+  resetMushafSwipeState();
+  var overlay = document.getElementById('mushafFullscreenOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+  var allBtn = document.querySelector('.app-tabs-navbar .tab-item-button');
+  setActiveNavTab(allBtn);
+}
+
+function jumpToMushafSurah(pageVal) {
+  var pageNum = parseInt(pageVal, 10);
+  if (!isFinite(pageNum)) return;
+  renderMushafPage(pageNum, false);
+}
+
+function jumpToMushafJuz(pageVal) {
+  var pageNum = parseInt(pageVal, 10);
+  if (!isFinite(pageNum)) return;
+  renderMushafPage(pageNum, false);
+}
+
+function stepMushafPage(delta) {
+  var target = currentMushafPage + delta;
+  if (target < 1) target = 1;
+  if (target > 604) target = 604;
+  renderMushafPage(target, false);
+}
+
+function resetMushafFrameTransform() {
+  var frame = document.getElementById('mushafPageFrame');
+  if (!frame) return;
+  frame.style.transition = "none";
+  frame.style.transform = "translate3d(0, 0, 0)";
+  frame.style.opacity = "1";
+}
+
+function resetMushafSwipeState() {
+  isMushafSwiping = false;
+  mushafSwipeDeltaX = 0;
+  if (mushafResetTimer) {
+    clearTimeout(mushafResetTimer);
+    mushafResetTimer = null;
+  }
+  resetMushafFrameTransform();
+}
+
+function attachMushafSwipeListeners() {
+  var stage = document.getElementById('mushafStage');
+  var frame = document.getElementById('mushafPageFrame');
+  if (!stage || !frame) return;
+
+  stage.addEventListener('touchstart', function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    resetMushafSwipeState();
+    isMushafSwiping = true;
+    mushafSwipeStartX = e.touches[0].clientX;
+    mushafSwipeStartY = e.touches[0].clientY;
+    mushafResetTimer = setTimeout(resetMushafSwipeState, 2500);
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', function (e) {
+    if (!isMushafSwiping || !e.touches || e.touches.length !== 1) return;
+    var dx = e.touches[0].clientX - mushafSwipeStartX;
+    var dy = e.touches[0].clientY - mushafSwipeStartY;
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 8) {
+      mushafSwipeDeltaX = dx;
+      var clamped = Math.max(-140, Math.min(140, dx));
+      frame.style.transition = "none";
+      frame.style.transform = "translate3d(" + clamped + "px, 0, 0)";
+      frame.style.opacity = String(Math.max(0.65, 1 - Math.abs(clamped) / 360));
+    }
+  }, { passive: true });
+
+  function finishSwipe() {
+    if (!isMushafSwiping) return;
+    var dx = mushafSwipeDeltaX;
+    isMushafSwiping = false;
+    mushafSwipeDeltaX = 0;
+    if (mushafResetTimer) {
+      clearTimeout(mushafResetTimer);
+      mushafResetTimer = null;
+    }
+
+    frame.style.transition = "transform 0.2s ease, opacity 0.2s ease";
+    frame.style.transform = "translate3d(0, 0, 0)";
+    frame.style.opacity = "1";
+
+    if (Math.abs(dx) > 55) {
+      if (dx < 0) {
+        stepMushafPage(-1);
+      } else {
+        stepMushafPage(1);
+      }
+    }
+  }
+
+  stage.addEventListener('touchend', finishSwipe, { passive: true });
+  stage.addEventListener('touchcancel', resetMushafSwipeState, { passive: true });
+  window.addEventListener('blur', resetMushafSwipeState);
+}
+</script>
+</body>
+</html>

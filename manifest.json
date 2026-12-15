@@ -1,20 +1,29 @@
-
 {
   "name": "رتله",
   "short_name": "رتله",
   "start_url": "/rattilhu/",
   "scope": "/rattilhu/",
   "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
